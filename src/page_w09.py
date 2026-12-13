@@ -277,7 +277,7 @@ W = dict(week=9, file="w09_cnn_family_transfer.html", nb="notebooks/w09_cnn_fami
         ("moa", "think", "모아판 하루는 0~4 눈을 빌렸다가 망했어요… 닮은 경험인지 먼저 봐야 했네요."),
         ("fly", "doubt", "<b>다음 주 질문.</b> 정답이 아예 없으면? 정답 없이 사진을 '요약해 기억'하고, 거기서 새 사진을 '떠올려 그릴' 수 있을까?")],
  next_q="정답 없이 요약해 기억하고 떠올려 그릴 수 있을까? (10주 오토인코더와 GAN)",
- next_html='다음 주 · 10주 「요약해 기억하고 떠올린다 — 오토인코더와 GAN」 (준비 중) · <a href="w08_midterm_boss.html">← 8주 중간 보스</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w10_autoencoder_gan.html">10주 「요약해 기억하고 떠올린다 — 오토인코더와 GAN」 ▶</a> · <a href="w08_midterm_boss.html">← 8주 중간 보스</a> · <a href="index.html">처음 화면</a>',
  refs=["Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. NeurIPS 25, 1097–1105.",
        "Simonyan, K., &amp; Zisserman, A. (2015). Very deep convolutional networks for large-scale image recognition. ICLR.",
        "Szegedy, C., Liu, W., Jia, Y., et al. (2015). Going deeper with convolutions. CVPR, 1–9.",

@@ -33,7 +33,7 @@ WEEKS = [
  (7, "w07_lenet5.html", "첫 CNN — LeNet-5", "층 구성, 매개변수 수, 손글씨 숫자 인식", 7, "감각", True),
  (8, "w08_midterm_boss.html", "중간 보스 — 첫 출근 시험", "시아판 하루 vs 모아판 하루, 1~7주", None, "보스", True),
  (9, "w09_cnn_family_transfer.html", "경험을 빌려 본다 — CNN 계보와 전이학습", "AlexNet·VGG·GoogLeNet·ResNet, 전이학습", 8, "인지", True),
- (10, "w10_autoencoder_gan.html", "요약해 기억하고 떠올린다 — 오토인코더와 GAN", "잠재 공간, 복원 오차, 생성자 vs 판별자", 9, "인지", False),
+ (10, "w10_autoencoder_gan.html", "요약해 기억하고 떠올린다 — 오토인코더와 GAN", "잠재 공간, 복원 오차, 생성자 vs 판별자", 9, "인지", True),
  (11, "w11_rnn_lstm_gru.html", "시간 속에서 기억하고 잊는다 — RNN·LSTM·GRU", "시간 역전파, 잊음 게이트, 기준선부터", 10, "인지", False),
  (12, "w12_pytorch_seq2seq.html", "듣고 이해한 뒤 말한다 — 파이토치·텍스트·인코더-디코더", "파이토치 전환, 텍스트 분류, seq2seq, 어텐션 기초", 11, "인지", False),
  (13, "w13_transformer.html", "필요한 곳에 주의를 기울인다 — 트랜스포머 구조와 조립", "셀프 어텐션, 위치 인코딩, 멀티헤드, 인코더·디코더 층", 12, "인지", False),

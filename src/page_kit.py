@@ -2,14 +2,14 @@
 """강의 슬라이드 지침서 — 강의하시는 분이 주차와 강의 시간을 골라 슬라이드 제작 지침서(마크다운)를 받는 페이지."""
 from build import esc, say, page, ROOT
 import data_common as C
-import page_w01, page_w02, page_w03, page_w04, page_w05, page_w06, page_w07, page_w08, page_w09
+import page_w01, page_w02, page_w03, page_w04, page_w05, page_w06, page_w07, page_w08, page_w09, page_w10
 
 META = dict(title="강의 슬라이드 지침서 만들기 · 하루봇 2 두뇌 편",
             desc="주차와 강의 시간을 고르면, 하루봇 2 · 두뇌 편 웹페이지를 그 시간에 맞는 강의 슬라이드로 옮기는 제작 지침서(마크다운)를 만들어 줍니다.",
             foot="지침서는 브라우저에서 만들어지며 어디에도 보내지 않습니다.")
 
 def build():
-    weeks = [page_w01.lecture_data(), page_w02.lecture_data(), page_w03.lecture_data(), page_w04.lecture_data(), page_w05.lecture_data(), page_w06.lecture_data(), page_w07.lecture_data(), page_w08.lecture_data(), page_w09.lecture_data()]
+    weeks = [page_w01.lecture_data(), page_w02.lecture_data(), page_w03.lecture_data(), page_w04.lecture_data(), page_w05.lecture_data(), page_w06.lecture_data(), page_w07.lecture_data(), page_w08.lecture_data(), page_w09.lecture_data(), page_w10.lecture_data()]
     opts = "".join(f'<option value="{w}"{"" if live else " disabled"}>{w}주 · {esc(t.split(" — ")[0])}{"" if live else " (준비 중)"}</option>'
                    for w, fn, t, *_rest, live in [(x[0], x[1], x[2], x[6]) for x in C.WEEKS])
     mins = "".join(f'<option value="{m}"{" selected" if m == 90 else ""}>{m}분</option>' for m in [50, 75, 90, 100, 120, 150, 180])
@@ -40,4 +40,4 @@ def build():
 <p class="note">시간이 짧으면 단계마다 우선순위(상황 질문 → 말로 쓴 식 → 숫자로 한 번 → 식 ↔ 코드 → 시연 → 풀이 → 확인 질문)대로 슬라이드를 남기고, 남지 않은 것은 '줄인 부분'에 적어 줍니다.</p>
 </div></div></section>'''
     js = (ROOT / "engine_kit.js").read_text(encoding="utf-8")
-    return page(META, body, js, ("KIT", {"weeks": weeks}), [("index.html", "처음 화면"), ("w01_why_deep_learning.html", "1주"), ("w02_mlp_backprop.html", "2주"), ("w03_tensor_framework.html", "3주"), ("w04_gradient_descent.html", "4주"), ("w05_optimizer_regularization.html", "5주"), ("w06_convolution.html", "6주"), ("w07_lenet5.html", "7주"), ("w08_midterm_boss.html", "8주"), ("w09_cnn_family_transfer.html", "9주")])
+    return page(META, body, js, ("KIT", {"weeks": weeks}), [("index.html", "처음 화면"), ("w01_why_deep_learning.html", "1주"), ("w02_mlp_backprop.html", "2주"), ("w03_tensor_framework.html", "3주"), ("w04_gradient_descent.html", "4주"), ("w05_optimizer_regularization.html", "5주"), ("w06_convolution.html", "6주"), ("w07_lenet5.html", "7주"), ("w08_midterm_boss.html", "8주"), ("w09_cnn_family_transfer.html", "9주"), ("w10_autoencoder_gan.html", "10주")])
