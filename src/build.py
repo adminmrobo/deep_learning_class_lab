@@ -153,5 +153,7 @@ if __name__ == "__main__":
     import build as B, page_index, page_w01      # 같은 모듈 인스턴스(build)의 아바타 목록을 쓰도록
     B.write("index.html", page_index.build())
     B.write("w01_why_deep_learning.html", page_w01.build())
+    import page_w02
+    B.write("w02_mlp_backprop.html", page_w02.build())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())

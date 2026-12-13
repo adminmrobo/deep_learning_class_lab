@@ -322,7 +322,7 @@ def build():
 {say("haru", "think", "패닉은… 100%에서 조금 내려간 것 같아요. 제 두뇌의 첫 부품이 곱셈 두 번짜리라니까요.")}
 {say("sia", "spark", "시아판 하루에는 도미 선별 뉴런부터 달았어요!")}{say("moa", "think", "모아판 하루는 농어 선별부터 해 보려다… 기준선도 못 넘었어요.")}
 {say("fly", "doubt", "<b>다음 주 질문.</b> 직선 하나로 못 가르면? 뉴런을 두 개, 세 개 겹치면 어떻게 될까?")}</div>
-<p class="next">다음 주 · 2주 「직선 하나로는 부족하다 — 다층 퍼셉트론과 역전파」 (준비 중) · <a href="index.html">처음 화면으로</a></p></div></section>'''
+<p class="next">다음 주 · <a href="w02_mlp_backprop.html">2주 「직선 하나로는 부족하다 — 다층 퍼셉트론과 역전파」 ▶</a> · <a href="index.html">처음 화면으로</a></p></div></section>'''
     refs = '''<section id="refs"><div class="wrap"><h2>참고 문헌 · 더 읽기</h2><ol class="refs">
 <li>McCulloch, W. S., &amp; Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. Bulletin of Mathematical Biophysics, 5, 115–133.</li>
 <li>Hebb, D. O. (1949). The Organization of Behavior. Wiley.</li>
