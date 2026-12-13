@@ -155,5 +155,7 @@ if __name__ == "__main__":
     B.write("w01_why_deep_learning.html", page_w01.build())
     import page_w02
     B.write("w02_mlp_backprop.html", page_w02.build())
+    import page_w03
+    B.write("w03_tensor_framework.html", page_w03.build())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())

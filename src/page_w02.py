@@ -279,7 +279,7 @@ W = dict(week=2, file="w02_mlp_backprop.html", nb="notebooks/w02_mlp_backprop.ip
         ("x3", "think", "그런데 이걸 매번 행렬 곱이랑 미분을 손으로 짜야 해요? 우리 회사 개발자들이 울겠는데…"),
         ("fly", "doubt", "<b>다음 주 질문.</b> 역전파를 손으로 짜기 너무 번거로운데, 미분을 대신 해 주는 도구는 없을까?")],
  next_q="역전파를 손으로 짜기 번거로운데, 미분을 대신 해 주는 도구는? (3주 텐서와 프레임워크)",
- next_html='다음 주 · 3주 「도구를 손에 쥔다 — 텐서와 프레임워크」 (준비 중) · <a href="w01_why_deep_learning.html">← 1주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w03_tensor_framework.html">3주 「도구를 손에 쥔다 — 텐서와 프레임워크」 ▶</a> · <a href="w01_why_deep_learning.html">← 1주</a> · <a href="index.html">처음 화면</a>',
  refs=["Minsky, M., &amp; Papert, S. (1969). Perceptrons. MIT Press.",
        "Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323, 533–536.",
        "Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17.",
