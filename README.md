@@ -36,7 +36,7 @@
 | 9 | [경험을 빌려 본다 — CNN 계보와 전이학습](w09_cnn_family_transfer.html) | 경험 앨범 | 공개 |
 | 10 | [요약해 기억하고 떠올린다 — 오토인코더와 GAN](w10_autoencoder_gan.html) | 꿈 프로젝터 | 공개 |
 | 11 | [시간 속에서 기억하고 잊는다 — RNN·LSTM·GRU](w11_rnn_lstm_gru.html) | 시간 메모장과 지우개 | 공개 |
-| 12 | 듣고 이해한 뒤 말한다 — 파이토치·텍스트·인코더-디코더 | 통역 헤드셋 | 준비 중 |
+| 12 | [듣고 이해한 뒤 말한다 — 파이토치·텍스트·인코더-디코더](w12_pytorch_text_seq2seq.html) | 통역 헤드셋 | 공개 |
 | 13 | 필요한 곳에 주의를 기울인다 — 트랜스포머 구조와 조립 | 주의 스포트라이트 | 준비 중 |
 | 14 | 다음 말을 예상하며 대화한다 — GPT에서 ChatGPT까지 | 대화 엔진 | 준비 중 |
 | **15** | **최종 보스 — 혼자 하루 근무** | — | 준비 중 |
@@ -83,6 +83,7 @@ answers.html   8주 교수용 정답·배점
 w09_cnn_family_transfer.html   9주
 w10_autoencoder_gan.html   10주
 w11_rnn_lstm_gru.html   11주
+w12_pytorch_text_seq2seq.html   12주
 lecture_kit.html            강의 슬라이드 지침서 만들기 (강의 시간 선택)
 notebooks/                  주차별 실습 노트북 (실행 결과 포함)
 data/                       공통 데이터

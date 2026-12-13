@@ -283,7 +283,7 @@ W = dict(week=11, file="w11_rnn_lstm_gru.html", nb="notebooks/w11_rnn_lstm_gru.i
         ("moa", "spark", "모아판 하루는 창 회귀로 16점대! 가장 단순한 게 이겼어요."),
         ("fly", "doubt", "<b>다음 주 질문.</b> 숫자 하나를 맞히는 건 됐어. 문장을 듣고 '다른 길이의' 문장으로 답하려면? 번역처럼.")],
  next_q="문장을 듣고 다른 길이의 문장으로 답하려면? (12주 파이토치·텍스트·인코더-디코더)",
- next_html='다음 주 · 12주 「듣고 이해한 뒤 말한다 — 파이토치·텍스트·인코더-디코더」 (준비 중) · <a href="w10_autoencoder_gan.html">← 10주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w12_pytorch_text_seq2seq.html">12주 「듣고 이해한 뒤 말한다 — 파이토치·텍스트·인코더-디코더」 ▶</a> · <a href="w10_autoencoder_gan.html">← 10주</a> · <a href="index.html">처음 화면</a>',
  refs=["Elman, J. L. (1990). Finding structure in time. Cognitive Science, 14(2), 179–211.",
        "Bengio, Y., Simard, P., &amp; Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE Transactions on Neural Networks, 5(2), 157–166.",
        "Hochreiter, S., &amp; Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735–1780.",
