@@ -275,7 +275,7 @@ W = dict(week=3, file="w03_tensor_framework.html", nb="notebooks/w03_tensor_fram
         ("moa", "spark", "모아판 하루는 시작값을 바꿔서 세 번 돌려 볼래요!"),
         ("fly", "doubt", "<b>다음 주 질문.</b> 같은 모델인데 왜 어떤 때는 잘 배우고 어떤 때는 안 배울까? 걸음 크기와 시작점이 문제 아닐까?")],
  next_q="같은 모델인데 왜 어떤 때는 학습이 잘 되고 어떤 때는 안 될까? (4주 경사하강법·학습률·초기화)",
- next_html='다음 주 · 4주 「내려가는 길을 고른다 — 경사하강법·학습률·초기화」 (준비 중) · <a href="w02_mlp_backprop.html">← 2주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w04_gradient_descent.html">4주 「내려가는 길을 고른다 — 경사하강법·학습률·초기화」 ▶</a> · <a href="w02_mlp_backprop.html">← 2주</a> · <a href="index.html">처음 화면</a>',
  refs=["Abadi, M., et al. (2016). TensorFlow: A system for large-scale machine learning. OSDI, 265–283.",
        "Chollet, F., et al. (2015). Keras. https://keras.io",
        "Paszke, A., et al. (2019). PyTorch: An imperative style, high-performance deep learning library. NeurIPS 32.",

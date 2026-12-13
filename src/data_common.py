@@ -27,7 +27,7 @@ WEEKS = [
  (1, "w01_why_deep_learning.html", "왜 딥러닝인가 — 규칙으로는 못 맞힌다", "머핀 vs 푸들, 뉴런 하나, 활성함수, 단층 퍼셉트론, 일반화 오류", 1, "감각", True),
  (2, "w02_mlp_backprop.html", "직선 하나로는 부족하다 — 다층 퍼셉트론과 역전파", "XOR, 은닉층, 연쇄법칙, 역전파, 물고기 7종 분류", 2, "감각", True),
  (3, "w03_tensor_framework.html", "도구를 손에 쥔다 — 텐서와 프레임워크", "텐서, 자동 미분, Keras, 모델 저장과 배포", 3, "감각", True),
- (4, "w04_gradient_descent.html", "내려가는 길을 고른다 — 경사하강법·학습률·초기화", "배치·SGD·미니배치, 불안정한 경사, Glorot·He, 사전 학습", 4, "감각", False),
+ (4, "w04_gradient_descent.html", "내려가는 길을 고른다 — 경사하강법·학습률·초기화", "배치·SGD·미니배치, 불안정한 경사, Glorot·He, 사전 학습", 4, "감각", True),
  (5, "w05_optimizer_regularization.html", "덜 외우고 더 맞힌다 — 최적화기와 규제", "모멘텀·Adam, 조기 종료, 규제, 드롭아웃, 배치 정규화", 5, "감각", False),
  (6, "w06_convolution.html", "훑어보는 필터 — 합성곱과 풀링", "필터, 스트라이드, 패딩, 풀링, 출력 크기", 6, "감각", False),
  (7, "w07_lenet5.html", "첫 CNN — LeNet-5", "층 구성, 매개변수 수, 손글씨 숫자 인식", 7, "감각", False),

@@ -35,6 +35,7 @@ NotebookClient(nb, timeout=600, kernel_name="python3").execute()
 outs = {}
 for c in nb.cells:
     if c.cell_type == "code" and "key" in c.metadata:
+        c.outputs = [o for o in c.outputs if not (o.output_type == "stream" and o.get("name") == "stderr")]   # 텐서플로 경고 줄 빼기
         txt = "".join(o.get("text", "") for o in c.outputs if o.output_type == "stream")
         txt += "".join(o.get("data", {}).get("text/plain", "") for o in c.outputs if o.output_type == "execute_result")
         err = [o for o in c.outputs if o.output_type == "error"]

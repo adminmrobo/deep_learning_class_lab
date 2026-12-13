@@ -157,5 +157,7 @@ if __name__ == "__main__":
     B.write("w02_mlp_backprop.html", page_w02.build())
     import page_w03
     B.write("w03_tensor_framework.html", page_w03.build())
+    import page_w04
+    B.write("w04_gradient_descent.html", page_w04.build())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())
