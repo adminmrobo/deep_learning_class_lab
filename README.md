@@ -12,7 +12,7 @@
 ## 🚀 바로 시작하기
 
 1. [처음 화면](https://adminmrobo.github.io/deep_learning_class_lab/)에서 프롤로그를 읽습니다.
-2. [1주 · 왜 딥러닝인가](https://adminmrobo.github.io/deep_learning_class_lab/w01_why_deep_learning.html)로 들어갑니다. 바쁘면 맨 위의 **빠른 길(10분)**만 따라가도 됩니다.
+2. [1주 · 왜 딥러닝인가](https://adminmrobo.github.io/deep_learning_class_lab/w01_why_deep_learning.html)로 들어갑니다. 바쁘면 맨 위의 **빠른 길**만 따라가도 됩니다.
 3. 주마다 끝의 퀴즈를 맞히면 하루봇 2에 두뇌 부품이 장착되고, 하루의 패닉 게이지가 내려갑니다.
 
 ## 이 책의 약속 — 식 ↔ 코드
@@ -52,6 +52,10 @@
 | 시아 · 모아 | 인턴. 각자 시아판·모아판 하루를 조립해 중간·기말에 겨룸 |
 | X1 · X2 · X3 | 실루엣 엑스트라. 어시장 선별 공장(X1), 금융·보안(X2), 서비스·미디어(X3)의 출근 미션 의뢰인 |
 
+## 🧑‍🏫 강의하시는 분께
+
+웹페이지는 혼자 읽는 교재라 수업 시간을 정하지 않았습니다. [강의 슬라이드 지침서](https://adminmrobo.github.io/deep_learning_class_lab/lecture_kit.html)에서 주차·강의 시간(50~180분)·실습 비율·청중·만들 형식을 고르면, 그 시간에 맞춘 슬라이드 제작 지침서(마크다운)를 만들어 줍니다. 슬라이드 수, 구간별 시간표, 슬라이드마다 넣을 내용과 발표자 노트, 실습 진행표가 들어 있고, 시간이 짧아도 식 ↔ 코드 슬라이드는 빼지 않습니다.
+
 ## 💻 코드 실행 (Colab)
 
 `notebooks/` 폴더의 노트북(예: `w01_perceptron.ipynb`)을 [Colab](https://colab.research.google.com/)에 올려 위에서부터 실행하세요. 데이터는 GitHub에서 바로 읽습니다. 페이지의 '실행 결과' 상자와 같은 숫자가 나와야 합니다.
@@ -68,6 +72,7 @@
 ```
 index.html                  처음 화면 (프롤로그 · 식구 · 두뇌 조립 현황 · 15주 지도)
 w01_why_deep_learning.html  1주
+lecture_kit.html            강의 슬라이드 지침서 만들기 (강의 시간 선택)
 notebooks/                  주차별 실습 노트북 (실행 결과 포함)
 data/                       공통 데이터
 assets/avatar/              캐릭터 표정 그림

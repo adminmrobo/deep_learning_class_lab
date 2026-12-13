@@ -77,7 +77,8 @@ def build():
 <section id="weeks" class="band"><div class="wrap"><h2>15주 지도</h2><div class="weekcards">{"".join(cards)}</div></div></section>
 <section id="bridge"><div class="wrap"><h2>앞에서 막힌 것 → 다음 질문</h2><ol class="bridge">{"".join(f"<li><b>{a}</b> {esc(b)}</li>" for a, b in BRIDGE)}</ol></div></section>
 <section id="how" class="band"><div class="wrap"><h2>보는 법</h2><ol class="three">
-<li><b>빠른 길과 전체 길</b> 주차 페이지 맨 위에 10분짜리 빠른 길과 150분짜리 전체 길(이론 90분 + 실습 60분)을 안내합니다.</li>
+<li><b>빠른 길과 전체 길</b> 주차 페이지 맨 위에 핵심만 따라가는 빠른 길과, 모든 단계와 노트북 실습까지 하는 전체 길을 안내합니다.</li>
+<li><b>강의하시는 분께</b> 상단의 <a href="lecture_kit.html">강의 슬라이드 지침서</a>에서 주차와 강의 시간을 고르면, 그 시간에 맞춘 슬라이드 제작 지침서(마크다운)를 만들어 드립니다.</li>
 <li><b>식 ↔ 코드</b> 파란 상자가 식과 코드의 짝입니다. 표의 '줄' 번호와 코드 왼쪽 번호를 맞춰 보세요. 아래 회색 상자는 실제 실행 결과입니다.</li>
 <li><b>Colab에서 실행</b> 주차마다 <code>notebooks/</code> 폴더의 노트북을 Colab에 올리면, 데이터를 GitHub에서 바로 읽어 같은 숫자가 나옵니다.</li>
 <li><b>숫자 읽는 법</b> 정확도는 늘 기준선(아무것도 배우지 않고 많은 쪽만 답하기)과 함께, 그리고 학습에 쓰지 않은 시험용 데이터에서 봅니다.</li>

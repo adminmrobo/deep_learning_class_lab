@@ -12,7 +12,7 @@ GEN = json.loads((ROOT / "out" / "w01_gen.json").read_text(encoding="utf-8"))
 CELL = {c[0]: c for c in CW.CELLS}
 def fc(key, **k): return fxcode(CELL[key], OUTS, **k)
 
-META = dict(title="1주 왜 딥러닝인가 — 규칙으로는 못 맞힌다 · 하루봇 2 두뇌 편",
+META = dict(week=1, title="1주 왜 딥러닝인가 — 규칙으로는 못 맞힌다 · 하루봇 2 두뇌 편",
             desc="딥러닝 기본서 1주. 머핀 vs 푸들로 규칙의 한계를 보고, 뉴런 하나·활성함수·단층 퍼셉트론을 식과 코드를 한 줄씩 맞대어 익힙니다. 실습은 물고기 159마리(Fish Market).",
             foot="데이터: Fish Market(물고기 7종 159마리, ml_project_lab 저장소의 fish_market_full.csv). 머핀·푸들 그림은 설명용으로 새로 그린 그림입니다. 글·그림·예제·코드는 이 시리즈를 위해 새로 썼고, 숫자는 모두 노트북에서 실제로 실행한 값입니다.")
 
@@ -273,9 +273,10 @@ def build():
 <p class="note">이번 주에 다루는 것: 인공 신경망과 딥러닝의 역사 · 뉴런의 구조 · 활성함수의 종류 · 단층 퍼셉트론 · 물고기 선별 실습 · 퍼셉트론의 일반화 오류</p></div>
 <div class="center">{hb2_svg(1, "shock", "big", "하루봇 2: 하루의 얼굴이 나오는 모니터와 픽셀 두뇌. 감각 영역 첫 자리에 이번 주 부품이 들어갈 차례")}
 <p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div></header>'''
-    quick = '''<section id="quick"><div class="wrap"><div class="quick"><h3>빠른 길 (10분) · 전체 길 (150분)</h3>
+    quick = '''<section id="quick"><div class="wrap"><div class="quick"><h3>빠른 길 · 전체 길</h3>
 <ol><li><b>빠른 길</b> — <a href="#s1">1단계 머핀 vs 푸들</a> 실험 → <a href="#s3">3단계 뉴런 하나</a>의 '숫자로 한 번' → <a href="#s5">5단계 실험 패널</a>에서 도미·농어 재생 → <a href="#quiz">확인 퀴즈</a></li>
-<li><b>전체 길</b> — 1~6단계를 차례로(이론 90분), 노트북 <a href="notebooks/w01_perceptron.ipynb">w01_perceptron.ipynb</a>를 Colab에서 실행(실습 60분)</li></ol></div></div></section>'''
+<li><b>전체 길</b> — 1~6단계를 차례로 읽고, 노트북 <a href="notebooks/w01_perceptron.ipynb">w01_perceptron.ipynb</a>를 Colab에서 실행</li>
+<li><b>강의하시는 분</b> — <a href="lecture_kit.html?w=1">강의 슬라이드 지침서</a>에서 강의 시간을 고르면 이번 주를 슬라이드로 옮기는 지침서를 받을 수 있습니다</li></ol></div></div></section>'''
     story = f'''<section id="story" class="band"><div class="wrap"><h2>지난 이야기 — 폭주한 두 연구원</h2><div class="dialog">{talk(STORY)}</div>
 <p class="note">하루봇 1(<a href="https://adminmrobo.github.io/agentic_ai_crash_guide/">AI 에이전트 공식 속성 가이드</a>)은 모니터 얼굴에 아이템을 장착한 챗봇이었습니다. 하루봇 2는 그 모니터 옆에 <b>두뇌</b>를 붙입니다. 내용 13주 = 두뇌 부품 13개, 8주·15주는 보스전입니다.</p></div></section>'''
     castsec = f'<section id="cast"><div class="wrap"><h2>등장인물</h2><ul class="cast">{cast}</ul></div></section>'
@@ -340,3 +341,40 @@ def build():
     js = (ROOT / "engine_w01.js").read_text(encoding="utf-8")
     nav = [("#map", "이번 주 지도"), ("#s5", "실습"), ("#mission", "출근 미션"), ("#quiz", "퀴즈")]
     return page(META, body, js, data, nav)
+
+# ---------- 강의 슬라이드 지침서용 데이터 (lecture_kit.html) ----------
+import re as _re
+def _t(s): return _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", "", str(s)).replace("&lt;", "<").replace("&gt;", ">")).strip()
+DEMO = {"rule": "머핀·푸들 그림 8장과 규칙 ①~④ 버튼. 규칙마다 틀린 사진이 빨간 테두리로 표시됨",
+        "neuron": "x₁·x₂·w₁·w₂·b 슬라이더와 활성함수 선택. 가중합 u와 출력 y가 그림으로 바뀜",
+        "act": "활성함수 7종 켜고 끄기, u 슬라이더로 같은 u에서의 값 비교",
+        "train": "도미/강꼬치/농어 vs 나머지 선택, 한 마리씩·한 에포크·재생으로 직선이 움직이는 모습과 정확도 대 기준선",
+        "gen": "다섯 가지로 나눈 학습용/시험용, 직선과 가장 가까운 물고기 거리, 시험에서 틀린 물고기 표시"}
+WEIGHT = {1: 1.0, 2: 0.8, 3: 1.1, 4: 1.0, 5: 1.6, 6: 1.1}
+def lecture_data():
+    steps = []
+    for L in LEVELS:
+        q, opts, ans, exp, _ = L["check"]
+        steps.append(dict(n=L["n"], title=L["title"], tag=L["tag"], open=_t(L["open"]), words=_t(L.get("words", "")),
+                          fx=_t(L.get("fx", "")) + ((" / " + _t(L["fxsub"])) if L.get("fxsub") else ""),
+                          why=_t(L["why"][2]), analogy=_t(L["why"][3]), tryit=_t(L.get("tryit", "")), field=_t(L["field"]),
+                          talk=[[C.CAST[w][0], _t(t)] for w, m, t in L["talk"]],
+                          demo=DEMO.get(L.get("panel"), ""), codes=[CELL[k][1] for k in L.get("codes", [])],
+                          maps=[[f, m] for k in L.get("codes", []) for f, _, m in CELL[k][3]],
+                          explain=[_t(x) for x in L["explain"]], limit=_t(L["limit"]),
+                          check=dict(q=q, opts=opts, ans=ans, exp=exp), w=WEIGHT.get(L["n"], 1.0), anchor=f"s{L['n']}"))
+    return dict(week=1, file="w01_why_deep_learning.html", notebook="notebooks/w01_perceptron.ipynb", zone="감각 ①",
+                title="왜 딥러닝인가 — 규칙으로는 못 맞힌다", item=IT.ITEMS[1][1],
+                three=["규칙으로는 못 맞히는 문제가 있고, 그래서 '연결의 세기를 데이터로 고치는' 뉴런이 나왔다",
+                       "오늘 만드는 뉴런 하나(퍼셉트론)가 15주 동안 쌓을 모든 신경망의 벽돌이다",
+                       "'규칙표로 할 일'과 '학습시킬 일'을 가르고, 학습 점수를 기준선과 시험용 데이터로 확인한다"],
+                story="초파리와 주판봇이 폭주해 하루를 본뜬 가상인간 '하루봇 2'의 두뇌를 만들기 시작한다. 하루는 패닉, 박사는 큰 관심, 시아·모아는 선배가 한 명 더 생긴다며 기쁨, X1~X3는 얼굴 있는 새 NPC에 감동.",
+                timeline="1943 뉴런 모형 → 1949 헵의 규칙 → 1958 퍼셉트론 → 1969 단층의 한계 → 1986 역전파 → 2012 딥러닝",
+                cells=[[c[1], len(c[3])] for c in CW.CELLS],
+                mission="X1의 어시장 선별 공장: 규칙표 vs 퍼셉트론 판단표(데이터·정확도·속도·설명·처음 보는 물고기). 도미 라인은 퍼셉트론 100%, 농어 라인은 52.2%로 기준선 64.8% 아래라 쓰면 안 됨. X3 스팸 필터 사례.",
+                ai="AI 보고서 '농어 52.2%면 쓸 만, 에포크를 1,000으로' → 기준선 64.8%, 에포크를 늘려도 직선이 흔들릴 뿐, 직선으로 나뉘는 데이터인지 확인",
+                like=["여러 입력을 모아 판단하고 입력마다 연결의 세기가 다르다. 기억은 규칙 문장이 아니라 세기에 남는다",
+                      "진짜 뉴런은 전기 펄스·화학 신호·수천 개 연결. 퍼셉트론은 곱셈·덧셈·문턱 하나. δ 학습 규칙은 뇌에서 확인된 방식이 아님"],
+                quiz=dict(q="w(t+1) = w(t) − η·δ·x 에서 물고기를 맞혔을 때(ŷ = y) 가중치는?", opts=["η만큼 늘어난다", "x 방향으로 조금 움직인다", "그대로다"], ans=2),
+                next="직선 하나로 못 가르면? 뉴런을 두 개, 세 개 겹치면 어떻게 될까? (2주 다층 퍼셉트론과 역전파)",
+                steps=steps)

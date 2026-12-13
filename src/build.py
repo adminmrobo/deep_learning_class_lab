@@ -114,6 +114,8 @@ BJS = (ROOT / "brain.js").read_text(encoding="utf-8")
 
 def page(meta, body, js="", data=None, nav=()):
     navs = "".join(f'<a href="{h}">{esc(t)}</a>' for h, t in nav)
+    kit = "lecture_kit.html" + (f"?w={meta['week']}" if meta.get("week") else "")
+    navs += f'<a class="kitlink" href="{kit}">🎓 강의 슬라이드 지침서</a>'
     ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": meta["title"], "description": meta["desc"],
           "inLanguage": "ko", "dateCreated": C.META["date"], "educationalLevel": "입문", "isPartOf": C.META["series"],
           "creator": {"@type": "Person", "name": C.META["author"], "url": C.META["site"], "affiliation": C.META["affil"]}}
@@ -151,3 +153,5 @@ if __name__ == "__main__":
     import build as B, page_index, page_w01      # 같은 모듈 인스턴스(build)의 아바타 목록을 쓰도록
     B.write("index.html", page_index.build())
     B.write("w01_why_deep_learning.html", page_w01.build())
+    import page_kit
+    B.write("lecture_kit.html", page_kit.build())
