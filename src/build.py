@@ -165,5 +165,8 @@ if __name__ == "__main__":
     B.write("w06_convolution.html", page_w06.build())
     import page_w07
     B.write("w07_lenet5.html", page_w07.build())
+    import page_w08
+    B.write("w08_midterm_boss.html", page_w08.build())
+    B.write("answers.html", page_w08.build_answers())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())

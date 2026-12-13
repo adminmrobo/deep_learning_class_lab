@@ -277,7 +277,7 @@ W = dict(week=7, file="w07_lenet5.html", nb="notebooks/w07_lenet5.ipynb", zone="
         ("moa", "think", "모아판 하루는 데이터를 700장으로 늘렸더니 0.974예요. 다음 주 시험에서 만나요, 시아!"),
         ("fly", "doubt", "<b>다음 주.</b> 중간 보스전 — 첫 출근 시험. 1~7주에 배운 것을 시아판 하루와 모아판 하루가 X1·X2·X3의 현장 문제로 겨룬다.")],
  next_q="1~7주에 장착한 감각 부품으로 실제 현장 문제를 풀 수 있을까? (8주 중간 보스 — 첫 출근 시험)",
- next_html='다음 주 · 8주 「중간 보스 — 첫 출근 시험」 (준비 중) · <a href="w06_convolution.html">← 6주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w08_midterm_boss.html">8주 「중간 보스 — 첫 출근 시험」 ▶</a> · <a href="w06_convolution.html">← 6주</a> · <a href="index.html">처음 화면</a>',
  refs=["LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 2278–2324.",
        "LeCun, Y., Boser, B., Denker, J. S., et al. (1989). Backpropagation applied to handwritten zip code recognition. Neural Computation, 1(4), 541–551.",
        "Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML, 1321–1330.",

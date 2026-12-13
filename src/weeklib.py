@@ -141,7 +141,7 @@ def lecture_data(W, cells, demo, weight):
                           w=weight.get(L["n"], 1.0), anchor=f"s{L['n']}"))
     Q = W["quiz"]; M = W["mission"]
     return dict(week=W["week"], file=W["file"], notebook=W["nb"], zone=W["zone"], title=W["h1"] + " — " + W["h1sub"].split(" — ")[0],
-                item=IT.ITEMS[IT.week_item(W["week"])][1], three=[_t(x) for x in W["three"]],
+                item=(IT.ITEMS[IT.week_item(W["week"])][1] if IT.week_item(W["week"]) else W.get("item_name", "시험")), three=[_t(x) for x in W["three"]],
                 story=" ".join(_t(t) for _, _, t in W["story"][:4]), timeline=W["yearline"],
                 cells=[[c[1], len(c[3])] for c in cells], mission=_t(M["ask"]) + " / " + _t(M["intro"]),
                 ai=_t(W["ai"]["claim"]) + " → " + _t(W["ai"]["a"]), like=[W["like"]["same"], W["like"]["diff"]],
