@@ -275,7 +275,7 @@ W = dict(week=13, file="w13_transformer.html", nb="notebooks/w13_transformer.ipy
         ("moa", "shock", "모아판 하루는 위치 표시를 깜빡했더니 305랑 503을 똑같이 읽었어요…"),
         ("fly", "doubt", "<b>다음 주 질문.</b> 이 층을 아주 많이 쌓고, 세상의 글로 '다음 단어 맞히기'만 시키면? 크기만 키우면 대화가 될까?")],
  next_q="트랜스포머를 아주 크게 키워 다음 단어를 맞히게 하면 대화가 될까? (14주 GPT에서 ChatGPT까지)",
- next_html='다음 주 · 14주 「다음 말을 예상하며 대화한다 — GPT에서 ChatGPT까지」 (준비 중) · <a href="w12_pytorch_text_seq2seq.html">← 12주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w14_gpt_chatgpt.html">14주 「다음 말을 예상하며 대화한다 — GPT에서 ChatGPT까지」 ▶</a> · <a href="w12_pytorch_text_seq2seq.html">← 12주</a> · <a href="index.html">처음 화면</a>',
  refs=["Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention is all you need. NeurIPS 30, 5998–6008.",
        "Ba, J. L., Kiros, J. R., &amp; Hinton, G. E. (2016). Layer normalization. arXiv:1607.06450.",
        "Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. NAACL, 4171–4186.",
