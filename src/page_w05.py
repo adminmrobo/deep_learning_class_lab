@@ -312,7 +312,7 @@ W = dict(week=5, file="w05_optimizer_regularization.html", nb="notebooks/w05_opt
         ("moa", "spark", "모아판 하루는 조기 종료 걸었더니 38에포크에 멈췄어요! 시간도 아끼고요."),
         ("fly", "doubt", "<b>다음 주 질문.</b> 사진을 한 픽셀만 옮겨도 64개 숫자가 다 바뀌어. 사람 눈처럼 '모양'을 보는 방법은 없을까?")],
  next_q="사진을 한 줄로 펴지 않고, 모양 그대로 보는 방법은? (6주 합성곱)",
- next_html='다음 주 · 6주 「훑어보는 필터 — 합성곱과 풀링」 (준비 중) · <a href="w04_gradient_descent.html">← 4주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w06_convolution.html">6주 「훑어보는 필터 — 합성곱과 풀링」 ▶</a> · <a href="w04_gradient_descent.html">← 4주</a> · <a href="index.html">처음 화면</a>',
  refs=["Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17.",
        "Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive subgradient methods for online learning and stochastic optimization. JMLR, 12, 2121–2159.",
        "Kingma, D. P., &amp; Ba, J. (2015). Adam: A method for stochastic optimization. ICLR.",

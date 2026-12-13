@@ -29,7 +29,7 @@ WEEKS = [
  (3, "w03_tensor_framework.html", "도구를 손에 쥔다 — 텐서와 프레임워크", "텐서, 자동 미분, Keras, 모델 저장과 배포", 3, "감각", True),
  (4, "w04_gradient_descent.html", "내려가는 길을 고른다 — 경사하강법·학습률·초기화", "배치·SGD·미니배치, 불안정한 경사, Glorot·He, 사전 학습", 4, "감각", True),
  (5, "w05_optimizer_regularization.html", "덜 외우고 더 맞힌다 — 최적화기와 규제", "모멘텀·Adam, 조기 종료, 규제, 드롭아웃, 배치 정규화", 5, "감각", True),
- (6, "w06_convolution.html", "훑어보는 필터 — 합성곱과 풀링", "필터, 스트라이드, 패딩, 풀링, 출력 크기", 6, "감각", False),
+ (6, "w06_convolution.html", "훑어보는 필터 — 합성곱과 풀링", "필터, 스트라이드, 패딩, 풀링, 출력 크기", 6, "감각", True),
  (7, "w07_lenet5.html", "첫 CNN — LeNet-5", "층 구성, 매개변수 수, 손글씨 숫자 인식", 7, "감각", False),
  (8, "w08_midterm_boss.html", "중간 보스 — 첫 출근 시험", "시아판 하루 vs 모아판 하루, 1~7주", None, "보스", False),
  (9, "w09_cnn_family_transfer.html", "경험을 빌려 본다 — CNN 계보와 전이학습", "AlexNet·VGG·GoogLeNet·ResNet, 전이학습", 8, "인지", False),
