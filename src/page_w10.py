@@ -243,7 +243,7 @@ W = dict(week=10, file="w10_autoencoder_gan.html", nb="notebooks/w10_autoencoder
         ("moa", "think", "모아판 하루로 하루 선배 얼굴을 그려 보려다 멈췄어요. 선배한테 먼저 물어볼게요."),
         ("fly", "doubt", "<b>다음 주 질문.</b> 사진은 한 장씩 보면 됐지. 그런데 지난달 입고량으로 다음 달을 맞히려면? 순서와 시간을 기억해야 하잖아.")],
  next_q="시간 순서를 기억하고 필요 없는 것은 잊으려면? (11주 RNN·LSTM·GRU)",
- next_html='다음 주 · 11주 「시간 속에서 기억하고 잊는다 — RNN·LSTM·GRU」 (준비 중) · <a href="w09_cnn_family_transfer.html">← 9주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w11_rnn_lstm_gru.html">11주 「시간 속에서 기억하고 잊는다 — RNN·LSTM·GRU」 ▶</a> · <a href="w09_cnn_family_transfer.html">← 9주</a> · <a href="index.html">처음 화면</a>',
  refs=["Hinton, G. E., &amp; Salakhutdinov, R. R. (2006). Reducing the dimensionality of data with neural networks. Science, 313(5786), 504–507.",
        "Kingma, D. P., &amp; Welling, M. (2014). Auto-encoding variational Bayes. ICLR.",
        "Goodfellow, I., Pouget-Abadie, J., Mirza, M., et al. (2014). Generative adversarial nets. NeurIPS 27, 2672–2680.",

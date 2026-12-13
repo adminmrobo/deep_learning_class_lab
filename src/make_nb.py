@@ -30,7 +30,13 @@ for key, title, code, _ in mod.CELLS:
     c = nbformat.v4.new_code_cell(code); c.metadata["key"] = key
     nb.cells.append(c)
 
-NotebookClient(nb, timeout=600, kernel_name="python3").execute()
+# 패널 데이터를 같은 실행에서 뽑는 숨은 셀(있을 때만): out/wNN_panel.json을 쓰고 노트북에는 남기지 않음
+DUMP = getattr(mod, "PANEL_DUMP", None)
+if DUMP:
+    c = nbformat.v4.new_code_cell("import json as _js, pathlib as _pl2, numpy as _np\n_OUT = _pl2.Path(r\"" + str(ROOT / "out" / f"w{wk}_panel.json") + "\")\n" + DUMP)
+    c.metadata["dump"] = True; nb.cells.append(c)
+NotebookClient(nb, timeout=1200, kernel_name="python3").execute()
+nb.cells = [c for c in nb.cells if not c.metadata.get("dump")]
 
 outs = {}
 for c in nb.cells:
