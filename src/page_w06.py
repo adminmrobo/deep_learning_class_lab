@@ -309,7 +309,7 @@ W = dict(week=6, file="w06_convolution.html", nb="notebooks/w06_convolution_pool
         ("moa", "think", "모아판 하루는 증강까지 했더니 0.9가 넘어요. 그런데 8×8은 너무 작지 않아요?"),
         ("fly", "doubt", "<b>다음 주 질문.</b> 28×28, 32×32 큰 사진으로 합성곱을 깊게 쌓으면? 1998년 은행 수표를 읽던 바로 그 신경망을 만들어 보자.")],
  next_q="합성곱을 깊게 쌓은 첫 CNN은 어떻게 생겼을까? (7주 LeNet-5)",
- next_html='다음 주 · 7주 「첫 CNN — LeNet-5」 (준비 중) · <a href="w05_optimizer_regularization.html">← 5주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w07_lenet5.html">7주 「첫 CNN — LeNet-5」 ▶</a> · <a href="w05_optimizer_regularization.html">← 5주</a> · <a href="index.html">처음 화면</a>',
  refs=["Hubel, D. H., &amp; Wiesel, T. N. (1959). Receptive fields of single neurones in the cat's striate cortex. The Journal of Physiology, 148(3), 574–591.",
        "Fukushima, K. (1980). Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position. Biological Cybernetics, 36, 193–202.",
        "LeCun, Y., Boser, B., Denker, J. S., et al. (1989). Backpropagation applied to handwritten zip code recognition. Neural Computation, 1(4), 541–551.",

@@ -31,7 +31,7 @@
 | 4 | [내려가는 길을 고른다 — 경사하강법·학습률·초기화](w04_gradient_descent.html) | 학습 속도 다이얼 | 공개 |
 | 5 | [덜 외우고 더 맞힌다 — 최적화기와 규제](w05_optimizer_regularization.html) | 가지치기 가위 | 공개 |
 | 6 | [훑어보는 필터 — 합성곱과 풀링](w06_convolution.html) | 겹눈 렌즈 | 공개 |
-| 7 | 첫 CNN — LeNet-5 | 숫자 읽는 눈 칩 | 준비 중 |
+| 7 | [첫 CNN — LeNet-5](w07_lenet5.html) | 숫자 읽는 눈 칩 | 공개 |
 | **8** | **중간 보스 — 첫 출근 시험** (시아판 vs 모아판 하루) | — | 준비 중 |
 | 9 | 경험을 빌려 본다 — CNN 계보와 전이학습 | 경험 앨범 | 준비 중 |
 | 10 | 요약해 기억하고 떠올린다 — 오토인코더와 GAN | 꿈 프로젝터 | 준비 중 |
@@ -77,6 +77,7 @@ w03_tensor_framework.html   3주
 w04_gradient_descent.html   4주
 w05_optimizer_regularization.html   5주
 w06_convolution.html   6주
+w07_lenet5.html   7주
 lecture_kit.html            강의 슬라이드 지침서 만들기 (강의 시간 선택)
 notebooks/                  주차별 실습 노트북 (실행 결과 포함)
 data/                       공통 데이터
