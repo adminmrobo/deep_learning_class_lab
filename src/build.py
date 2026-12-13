@@ -159,5 +159,7 @@ if __name__ == "__main__":
     B.write("w03_tensor_framework.html", page_w03.build())
     import page_w04
     B.write("w04_gradient_descent.html", page_w04.build())
+    import page_w05
+    B.write("w05_optimizer_regularization.html", page_w05.build())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())

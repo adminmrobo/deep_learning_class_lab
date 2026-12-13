@@ -294,7 +294,7 @@ W = dict(week=4, file="w04_gradient_descent.html", nb="notebooks/w04_gradient_de
         ("moa", "smile", "모아판 하루는 ReLU + He로 바꾸고 세 번 돌려서 평균을 냈어요. 한 번은 멈췄지만요."),
         ("fly", "doubt", "<b>다음 주 질문.</b> 학습용 물고기에선 100%인데 처음 보는 물고기에선 87%. 바닥까지 잘 내려간 게 오히려 문제일 수도 있지 않을까?")],
  next_q="학습용 손실은 계속 줄어드는데 처음 보는 물고기는 왜 더 틀릴까? (5주 최적화기·규제·과적합)",
- next_html='다음 주 · 5주 「덜 외우고 더 이해한다 — 최적화기와 규제」 (준비 중) · <a href="w03_tensor_framework.html">← 3주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w05_optimizer_regularization.html">5주 「덜 외우고 더 맞힌다 — 최적화기와 규제」 ▶</a> · <a href="w03_tensor_framework.html">← 3주</a> · <a href="index.html">처음 화면</a>',
  refs=["Robbins, H., &amp; Monro, S. (1951). A stochastic approximation method. The Annals of Mathematical Statistics, 22(3), 400–407.",
        "Hinton, G. E., Osindero, S., &amp; Teh, Y.-W. (2006). A fast learning algorithm for deep belief nets. Neural Computation, 18(7), 1527–1554.",
        "Bengio, Y., Lamblin, P., Popovici, D., &amp; Larochelle, H. (2007). Greedy layer-wise training of deep networks. NeurIPS 19, 153–160.",
