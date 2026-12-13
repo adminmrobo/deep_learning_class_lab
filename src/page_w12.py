@@ -273,7 +273,7 @@ W = dict(week=12, file="w12_pytorch_text_seq2seq.html", nb="notebooks/w12_pytorc
         ("moa", "spark", "모아판 하루는 어텐션 붙였더니 0.997! 그런데 한 자리 숫자는 둘 다 못 읽어요."),
         ("fly", "doubt", "<b>다음 주 질문.</b> 어텐션이 이렇게 좋다면, 순서대로 읽는 GRU를 아예 빼고 어텐션만으로 읽으면 안 될까? 한꺼번에, 빠르게.")],
  next_q="순서대로 읽지 않고 어텐션만으로 문장을 이해할 수 있을까? (13주 트랜스포머)",
- next_html='다음 주 · 13주 「필요한 곳에 주의를 기울인다 — 트랜스포머 구조와 조립」 (준비 중) · <a href="w11_rnn_lstm_gru.html">← 11주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w13_transformer.html">13주 「필요한 곳에 주의를 기울인다 — 트랜스포머 구조와 조립」 ▶</a> · <a href="w11_rnn_lstm_gru.html">← 11주</a> · <a href="index.html">처음 화면</a>',
  refs=["Paszke, A., et al. (2019). PyTorch: An imperative style, high-performance deep learning library. NeurIPS 32.",
        "Bengio, Y., Ducharme, R., Vincent, P., &amp; Jauvin, C. (2003). A neural probabilistic language model. JMLR, 3, 1137–1155.",
        "Mikolov, T., Chen, K., Corrado, G., &amp; Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv:1301.3781.",

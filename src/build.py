@@ -176,5 +176,7 @@ if __name__ == "__main__":
     B.write("w11_rnn_lstm_gru.html", page_w11.build())
     import page_w12
     B.write("w12_pytorch_text_seq2seq.html", page_w12.build())
+    import page_w13
+    B.write("w13_transformer.html", page_w13.build())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())
