@@ -180,5 +180,8 @@ if __name__ == "__main__":
     B.write("w13_transformer.html", page_w13.build())
     import page_w14
     B.write("w14_gpt_chatgpt.html", page_w14.build())
+    import page_w15
+    B.write("w15_final_boss.html", page_w15.build())
+    B.write("answers_final.html", page_w15.build_answers())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())

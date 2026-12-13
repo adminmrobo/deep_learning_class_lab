@@ -39,7 +39,7 @@
 | 12 | [듣고 이해한 뒤 말한다 — 파이토치·텍스트·인코더-디코더](w12_pytorch_text_seq2seq.html) | 통역 헤드셋 | 공개 |
 | 13 | [필요한 곳에 주의를 기울인다 — 트랜스포머 구조와 조립](w13_transformer.html) | 주의 스포트라이트 | 공개 |
 | 14 | [다음 말을 예상하며 대화한다 — GPT에서 ChatGPT까지](w14_gpt_chatgpt.html) | 대화 엔진 | 공개 |
-| **15** | **최종 보스 — 혼자 하루 근무** | — | 준비 중 |
+| **15** | [**최종 보스 — 혼자 하루 근무**](w15_final_boss.html) (시아판 vs 모아판 하루, 하루의 동의) · [정답·배점](answers_final.html) | — | 공개 |
 
 ## 👥 연구실 식구들
 
@@ -86,6 +86,8 @@ w11_rnn_lstm_gru.html   11주
 w12_pytorch_text_seq2seq.html   12주
 w13_transformer.html   13주
 w14_gpt_chatgpt.html   14주
+w15_final_boss.html    15주 기말
+answers_final.html     기말 정답·배점(교수용)
 lecture_kit.html            강의 슬라이드 지침서 만들기 (강의 시간 선택)
 notebooks/                  주차별 실습 노트북 (실행 결과 포함)
 data/                       공통 데이터

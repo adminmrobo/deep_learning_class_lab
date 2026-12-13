@@ -283,7 +283,7 @@ W = dict(week=14, file="w14_gpt_chatgpt.html", nb="notebooks/w14_gpt_chatgpt.ipy
         ("moa", "think", "모아판 하루는 예시에 없는 걸 물었더니 그럴듯하게 지어냈어요… 고쳐야겠어요."),
         ("fly", "doubt", "<b>다음 주 — 최종 보스.</b> 시아판과 모아판 하루가 혼자서 하루 근무를 한다. 그리고 진짜 하루에게 묻는다. '당신을 본뜬 두뇌를 써도 됩니까?'")],
  next_q="시아판·모아판 하루가 혼자 하루 근무를 할 수 있을까? 그리고 하루는 동의할까? (15주 최종 보스)",
- next_html='다음 주 · 15주 「최종 보스 — 혼자 하루 근무」 (준비 중) · <a href="w13_transformer.html">← 13주</a> · <a href="index.html">처음 화면</a>',
+ next_html='다음 주 · <a href="w15_final_boss.html">15주 「최종 보스 — 혼자 하루 근무」 ▶</a> · <a href="w13_transformer.html">← 13주</a> · <a href="index.html">처음 화면</a>',
  refs=["Radford, A., Narasimhan, K., Salimans, T., &amp; Sutskever, I. (2018). Improving language understanding by generative pre-training. OpenAI.",
        "Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., &amp; Sutskever, I. (2019). Language models are unsupervised multitask learners. OpenAI.",
        "Brown, T. B., et al. (2020). Language models are few-shot learners. NeurIPS 33, 1877–1901.",

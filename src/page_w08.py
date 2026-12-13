@@ -214,6 +214,6 @@ def build_answers():
 <section><div class="wrap"><h2>합계</h2><table class="tbl"><tr><th></th><th>퀴즈</th><th>A</th><th>B</th><th>C</th><th>합계</th></tr>
 <tr><td>시아판</td>{"".join(f"<td>{v}</td>" for v in SCORE["sia"].values())}<td><b>{sum(SCORE["sia"].values())}</b></td></tr>
 <tr><td>모아판</td>{"".join(f"<td>{v}</td>" for v in SCORE["moa"].values())}<td><b>{sum(SCORE["moa"].values())}</b></td></tr></table>
-<p class="note">기말(15주)은 승자가 바뀌도록 설계합니다. <a href="w08_midterm_boss.html">← 시험 페이지로</a></p></div></section>'''
+<p class="note">기말(15주)은 승자가 바뀌도록 설계했습니다 — <a href="answers_final.html">기말 정답·배점표</a>. <a href="w08_midterm_boss.html">← 시험 페이지로</a></p></div></section>'''
     meta = dict(week=8, title="8주 중간 보스 정답·배점표 · 하루봇 2 두뇌 편", desc="교수용 8주 중간고사 정답과 배점 기준.", foot="배점 기준은 이 수업을 위해 정한 것입니다.")
     return page(meta, body, "", None, [("w08_midterm_boss.html", "시험 페이지"), ("index.html", "처음 화면")])
