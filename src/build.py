@@ -168,5 +168,7 @@ if __name__ == "__main__":
     import page_w08
     B.write("w08_midterm_boss.html", page_w08.build())
     B.write("answers.html", page_w08.build_answers())
+    import page_w09
+    B.write("w09_cnn_family_transfer.html", page_w09.build())
     import page_kit
     B.write("lecture_kit.html", page_kit.build())

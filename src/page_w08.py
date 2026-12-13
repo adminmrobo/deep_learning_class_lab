@@ -189,7 +189,7 @@ def body():
  ("x1", "spark", "감동이에요. 얼굴 있는 동료가 시험을 보다니… 저희 같은 실루엣은 시험도 못 봐요."),
  ("dr", "think", "감각 영역은 여기까지다. 지금까지는 '보고 알아보기'였다. 후반부는 알아본 것으로 기억하고, 떠올리고, 말하는 '인지'다."),
  ("fly", "doubt", "<b>다음 주 질문.</b> 8×8 손글씨 말고 진짜 사진은? 처음 보는 물건은? 남이 이미 배운 경험을 빌려 올 수는 없을까?")])}
-<p class="next">다음 주 · 9주 「경험을 빌려 본다 — CNN 계보와 전이학습」 (준비 중) · <a href="w07_lenet5.html">← 7주</a> · <a href="answers.html">교수용 정답·배점표</a> · <a href="index.html">처음 화면</a></p></div></section>'''
+<p class="next">다음 주 · <a href="w09_cnn_family_transfer.html">9주 「경험을 빌려 본다 — CNN 계보와 전이학습」 ▶</a> · <a href="w07_lenet5.html">← 7주</a> · <a href="answers.html">교수용 정답·배점표</a> · <a href="index.html">처음 화면</a></p></div></section>'''
     refs = WL.refs(dict(refs=["이 시험의 문항과 의뢰는 1~7주 페이지의 실험을 바탕으로 새로 만들었습니다.",
         "LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 2278–2324.",
         "Prechelt, L. (1998). Early stopping — but when? In Neural Networks: Tricks of the Trade (pp. 55–69). Springer."]))
