@@ -4,7 +4,7 @@ ChatGPT 채팅 창에 그대로 붙여 넣어 쓰는 요청문입니다(API가 �
 
 ## 쓰는 순서
 
-1. **새 대화를 하나 열고 「0. 첫 메시지」를 먼저 보냅니다.** 캐릭터 참고 그림을 함께 올리면 그림체가 맞습니다. 저장소 `assets/avatar/`의 표정 그림 중 `dr_smile.webp`(박사), `haru_smile.webp`(하루), `fly_smile.webp`(초파리 연구원), `aba_smile.webp`(주판봇), `sia_smile.webp`·`moa_smile.webp`(시아·모아)를 올립니다.
+1. **새 대화를 하나 열고 「0. 첫 메시지」를 먼저 보냅니다.** 캐릭터 참고 그림을 함께 올리면 그림체가 맞습니다. 요청 꾸러미 `ref/` 폴더의 그림(표지와 표지에서 잘라 낸 캐릭터 7장)을 올립니다.
 2. 같은 대화에서 **표지부터** 요청합니다. 표지 그림체가 마음에 들면, 이후 요청마다 "표지와 같은 그림체로"라는 말이 이미 들어 있으니 차례대로 보내면 됩니다.
 3. 한 번에 한 장씩 요청합니다. 마음에 들지 않으면 "같은 구도로 ○○만 고쳐 줘"처럼 고칠 점만 말합니다.
 4. 받은 그림은 아래 파일 이름으로 `assets/img/`에 넣습니다. 다음 빌드부터 표지는 처음 화면 맨 위에, 주차 그림은 그 주 머리(히어로) 오른쪽에 자동으로 들어갑니다.
@@ -27,7 +27,8 @@ ChatGPT 채팅 창에 그대로 붙여 넣어 쓰는 요청문입니다(API가 �
 - 하루(조수): adult woman in her twenties, pink hair in two round buns with a navy streak, lavender hoodie under a white lab coat, jeans.
 - 초파리 연구원: small fruit-fly researcher, black body, red compound eyes, blue helmet with a gold line and pink/blue cables trailing back, white lab coat, transparent wings.
 - 주판봇: robot with a round white head, short antenna, black face screen with yellow eyes, blue light on the chest, floating short body.
-- 시아·모아(인턴): two adult women in their twenties, same lab intern outfits as the reference images; 시아 has teal accents, 모아 has pink accents.
+- 시아(인턴): adult woman in her twenties, long straight black hair, black long-sleeve work dress with a grey bow and a white frilled apron.
+- 모아(인턴): adult woman in her twenties, long light-brown hair with a white frilled headpiece and white ribbon, mustard cardigan, red plaid bow, white frilled apron.
 - X1·X2·X3: three plain black silhouettes of adult office workers (client roles), no faces.
 - 하루봇 2: a desk monitor with an orange frame showing 하루's pixel face, connected by a cable to a pink pixel "brain" with 13 empty sockets (7 on the upper half, 6 on the lower half).
 
