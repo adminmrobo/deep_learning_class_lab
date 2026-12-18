@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
 """주차 페이지 공통 조각 (2주부터 씀). 1주(page_w01.py)와 같은 모양을 냅니다."""
 import re
-from build import esc, av, say, talk, icon, hb2_svg, fxcode
+from build import esc, av, say, talk, icon, hb2_svg, fxcode, chimg
 import data_common as C
 import items as IT
+import motion_data as MD
 
-def level(L, fc, extra=None):
+def level(L, fc, extra=None, week=None):
     n = L["n"]; band = " band" if n % 2 == 0 else ""; why = L["why"]
     P = [f'<section id="s{n}" class="level{band}"><div class="wrap stack">',
          f'<header class="lvh"><span class="lvn">{n}</span><div><h2>{esc(L["title"])}</h2><p class="tag">{esc(L["tag"])}</p></div></header>',
          f'<div class="dialog lvopen">{say("dr", "smile", esc(L["open"]))}</div>']
+    if week:
+        P.append(MD.mini(week, n))
     if L.get("words"):
         P.append(f'<div class="words"><p class="w-k">먼저 말로 쓴 식</p><p class="w-f">{L["words"]}</p></div>')
     if L.get("fx"):
@@ -21,17 +24,20 @@ def level(L, fc, extra=None):
         right = (f'<div class="ez-math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>{say("haru", L.get("askmood", "shock"), esc(L["ask"]))}'
                  f'<p class="school">학교 수학으로 보면 — <b>{esc(L["school"])}</b></p><table class="tbl pcs"><tr><th>식 조각</th><th>읽는 법·뜻</th></tr>{pcs}</table>'
                  f'<p class="try"><b>숫자로 한 번 해 보기</b> {L["tryit"]}</p>{say("haru", "spark", esc(L["comment"]))}</div>')
-    P.append(f'<div class="easy"><div class="ez-why"><h3>왜 이 방법을 쓰나</h3><p>{why[0]}</p><p>{why[1]}</p><p>{why[2]}</p><p class="ez">쉽게 말하면 — {why[3]}</p></div>{right}</div>')
-    P.append(f'<div class="pair"><div><h3>일상으로 치면</h3><p>{esc(L["daily"])}</p></div><div><h3>현장에서는</h3><p>{esc(L["field"])}</p></div></div>')
-    if extra and L.get("extra") in extra:
-        P.append(extra[L["extra"]])
+    more = (f'<div class="easy"><div class="ez-why"><h3>왜 이 방법을 쓰나</h3><p>{why[0]}</p><p>{why[1]}</p><p>{why[2]}</p><p class="ez">쉽게 말하면 — {why[3]}</p></div>{right}</div>'
+            f'<div class="pair"><div><h3>일상으로 치면</h3><p>{esc(L["daily"])}</p></div><div><h3>현장에서는</h3><p>{esc(L["field"])}</p></div></div>'
+            f'<p class="lim"><b>이 방법의 한계</b> {esc(L["limit"])}</p>')
     P.append(f'<div class="dialog lvtalk">{talk([(w, m, esc(t)) for w, m, t in L["talk"]])}</div>')
     if L.get("panel"):
-        P.append(f'<div class="panel" data-exp="{L["panel"]}" aria-label="{n}단계 실험"><h3>실험 패널</h3></div>')
-    for k in L.get("codes", []):
-        P.append(fc(k))
+        P.append(f'<div class="panel" data-exp="{L["panel"]}" aria-label="{n}단계 실험"><h3>실험 패널 — 직접 눌러 보기</h3></div>')
     ex = "".join(f"<li>{esc(x)}</li>" for x in L["explain"])
-    P.append(f'<div class="explain"><h3>풀이</h3><ol>{ex}</ol><p class="lim"><b>이 방법의 한계</b> {esc(L["limit"])}</p></div>')
+    P.append(f'<div class="explain"><h3>풀이</h3><ol>{ex}</ol></div>')
+    P.append(f'<details class="more"><summary><span>📖 글로 자세히 읽기</span><small>왜 이 방법인가 · 조수가 묻는 수식 · 일상과 현장 · 한계</small></summary><div class="more-in">{more}</div></details>')
+    if extra and L.get("extra") in extra:
+        P.append(f'<details class="more"><summary><span>📌 더 알아보기</span><small>이 단계에 붙은 설명 상자</small></summary><div class="more-in">{extra[L["extra"]]}</div></details>')
+    codes = L.get("codes", [])
+    if codes:
+        P.append(f'<details class="more code"><summary><span>💻 식 ↔ 코드 대응표 {len(codes)}개</span><small>노트북에서 실제로 돌린 코드와 출력 — 식 한 줄이 코드 몇 번째 줄인지</small></summary><div class="more-in">{"".join(fc(k) for k in codes)}</div></details>')
     q, opts, ans, exp, whys = L["check"]
     ob = "".join(f'<button type="button" class="opt"{" data-why=" + chr(34) + esc(w) + chr(34) if w else ""}>{esc(o)}</button>' for o, w in zip(opts, whys))
     P.append(f'<div class="quiz" data-ans="{ans}" data-ch="0"><h3>확인 질문 {n}</h3><p>{esc(q)}</p><div class="opts">{ob}</div><p class="qfb" hidden data-exp="{esc(exp)}"></p></div>')
@@ -47,7 +53,7 @@ def hero(W):
 <p class="yearline"><b>이번 주 연표</b> {esc(W["yearline"])}</p>
 <p class="note">이번 주에 다루는 것: {esc(W["covers"])}</p></div>
 <div class="center">{hb2_svg(it, W.get("mood", "think"), "big", "하루봇 2: 하루의 얼굴이 나오는 모니터와 픽셀 두뇌. 이번 주 부품이 들어갈 자리가 깜빡입니다")}
-<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div></header>'''
+<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div>{chimg(f"ch_w{W['week']:02d}", W["h1"] + " — 연구소 식구 그림")}</header>'''
 
 def quick(W):
     return f'''<section id="quick"><div class="wrap"><div class="quick"><h3>빠른 길 · 전체 길</h3>
@@ -121,8 +127,8 @@ def refs(W):
     return f'<section id="refs"><div class="wrap"><h2>참고 문헌 · 더 읽기</h2><ol class="refs">{li}</ol></div></section>'
 
 def body(W, fc, extra=None):
-    return (hero(W) + quick(W) + plain(W) + story(W) + cast() + mapsec(W)
-            + "".join(level(L, fc, extra) for L in W["levels"])
+    return (hero(W) + MD.section(W["week"]) + quick(W) + plain(W) + story(W) + cast() + mapsec(W)
+            + "".join(level(L, fc, extra, W["week"]) for L in W["levels"])
             + mission(W) + aichk(W) + like(W) + quiz(W) + summary(W) + outro(W) + refs(W))
 
 # ---------- 지침서 데이터 ----------

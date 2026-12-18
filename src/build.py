@@ -108,6 +108,12 @@ def fxcode(cell, outs, title=None, note=None):
             + (f'<p class="runlab">실행 결과 · 노트북에서 실제로 돌린 출력</p><pre class="runout">{esc(out)}</pre>' if out else "")
             + '</div>')
 
+# ---------- 챕터 그림(있을 때만) ----------
+def chimg(name, alt):
+    """assets/img/<name>.webp가 있으면 히어로 아래에 넣는다(CHATGPT_IMAGE_PROMPTS.md로 받은 그림)."""
+    if not (REPO / "assets" / "img" / f"{name}.webp").exists(): return ""
+    return f'<div class="wrap"><figure class="chimg"><img src="assets/img/{name}.webp" width="1600" height="900" alt="{esc(alt)}" loading="lazy"></figure></div>'
+
 # ---------- 공통 페이지 껍데기 ----------
 CSS = (ROOT / "style.css").read_text(encoding="utf-8")
 BJS = (ROOT / "brain.js").read_text(encoding="utf-8")
@@ -120,10 +126,14 @@ def page(meta, body, js="", data=None, nav=()):
           "inLanguage": "ko", "dateCreated": C.META["date"], "educationalLevel": "입문", "isPartOf": C.META["series"],
           "creator": {"@type": "Person", "name": C.META["author"], "url": C.META["site"], "affiliation": C.META["affil"]}}
     dj = f"window.{data[0]}={json.dumps(data[1], ensure_ascii=False, separators=(',', ':'))};" if data else ""
+    import motion_data as MD
+    if 'data-set="main"' in body: dj = MD.js(meta["week"]) + dj
+    if 'class="mcardboard"' in body: dj = "window.MOTION_CARDS=" + json.dumps(MD.cards(), ensure_ascii=False, separators=(",", ":")) + ";" + dj
+    mot = '<script src="assets/motion.js" defer></script>' if ('data-set="main"' in body or 'class="mcardboard"' in body) else ""
     doc = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(meta["title"])}</title><meta name="description" content="{esc(meta["desc"])}">
-<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">{mot}
 <meta property="og:title" content="{esc(meta["title"])}"><meta property="og:description" content="{esc(meta["desc"])}">
 <meta property="og:image" content="{SITE}assets/img/og_cover.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -150,6 +160,7 @@ def fish_rows():
         return [[r["species"], float(r["length2_cm"]), float(r["height_cm"])] for r in csv.DictReader(f)]
 
 if __name__ == "__main__":
+    (REPO / "assets" / "motion.js").write_text((ROOT / "motion.js").read_text(encoding="utf-8"), encoding="utf-8")
     import build as B, page_index, page_w01      # 같은 모듈 인스턴스(build)의 아바타 목록을 쓰도록
     B.write("index.html", page_index.build())
     B.write("w01_why_deep_learning.html", page_w01.build())

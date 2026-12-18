@@ -2,8 +2,9 @@
 """8주 — 중간 보스: 첫 출근 시험 (시아판 하루 대 모아판 하루, 1~7주)
 퀴즈 10문항 → 현장 의뢰 세 건(한쪽에 함정, 함정 버전도 실제로 돌린 숫자) → 평가단 → 하루 장부 → 초파리 검증 → 박사 판정."""
 import json
-from build import esc, say, talk, hb2_svg, fxcode, page, ROOT
+from build import esc, say, talk, hb2_svg, fxcode, page, ROOT, chimg
 import weeklib as WL
+import motion_data as MD
 import code_w08 as CW
 
 OUTS = json.loads((ROOT / "out" / "w08.json").read_text(encoding="utf-8"))
@@ -121,7 +122,7 @@ HERO = f'''<header class="hero boss" id="hero"><div class="wrap two"><div>
 <p class="lead">감각 영역 일곱 부품이 모두 찼습니다. 시아와 모아는 각자 조립한 하루의 두뇌로 <b>첫 출근 시험</b>을 봅니다. ① 퀴즈 10문항, ② X1·X2·X3의 현장 의뢰 세 건(한쪽 답안에는 함정이 있고, <b>함정 버전도 실제로 돌린 숫자</b>입니다), ③ 평가단 → 하루 장부 → 초파리 검증 → 박사 판정 순서로 채점합니다. 여러분도 함께 풀어 보세요.</p>
 <p class="note">시험 범위: 1주 퍼셉트론 · 2주 다층 퍼셉트론과 역전파 · 3주 텐서와 배포 · 4주 경사하강·학습률·초기화 · 5주 최적화기와 규제 · 6주 합성곱과 풀링 · 7주 LeNet-5</p></div>
 <div class="center">{hb2_svg("live", "shock", "big", "하루봇 2: 감각 영역 일곱 부품이 장착된 모습")}
-<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div></header>'''
+<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div>{chimg("ch_w08", "8주 중간 보스 — 연구소 식구 그림")}</header>'''
 
 STORY = [("aba", "proud", "삐빅! 감각 영역 완성 기념, 첫 출근 시험을 실시합니다! 평가단장은 저, 주판봇!"),
          ("sia", "spark", "시아판 하루 선배, 개념은 제가 다 넣어 드렸어요. 계산만 안 틀리면 돼요!"),
@@ -193,7 +194,7 @@ def body():
     refs = WL.refs(dict(refs=["이 시험의 문항과 의뢰는 1~7주 페이지의 실험을 바탕으로 새로 만들었습니다.",
         "LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 2278–2324.",
         "Prechelt, L. (1998). Early stopping — but when? In Neural Networks: Tricks of the Trade (pp. 55–69). Springer."]))
-    return HERO + WL.story(dict(story_title="시험 전날", story=STORY, story_note="중간 보스전에는 부품이 없습니다. 대신 감각 영역 일곱 부품이 제대로 작동하는지 점검합니다.")) + WL.cast() + quiz + tasks + grade_html() + outro + refs
+    return HERO + MD.section(8) + WL.story(dict(story_title="시험 전날", story=STORY, story_note="중간 보스전에는 부품이 없습니다. 대신 감각 영역 일곱 부품이 제대로 작동하는지 점검합니다.")) + WL.cast() + quiz + tasks + grade_html() + outro + refs
 
 def build():
     js = (ROOT / "engine_w08.js").read_text(encoding="utf-8")

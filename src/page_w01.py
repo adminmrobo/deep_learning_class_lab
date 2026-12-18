@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """1주 — 왜 딥러닝인가: 규칙으로는 못 맞힌다 (인공 신경망 역사, 딥러닝, 뉴런 구조, 활성함수,
 단층 퍼셉트론, 물고기 선별 실습, 퍼셉트론의 일반화 오류)"""
+import weeklib as WL
+import motion_data as MD
 import json, pathlib
-from build import esc, av, say, talk, icon, hb2_svg, fxcode, page, fish_rows, ROOT
+from build import esc, av, say, talk, icon, hb2_svg, fxcode, page, fish_rows, ROOT, chimg
 import data_common as C
 import items as IT
 import code_w01 as CW
@@ -199,40 +201,7 @@ dict(n=6, title="일반화 오류 — 학습용 100%, 그다음은?", tag="실�
 ]
 
 def level(L):
-    n = L["n"]
-    band = " band" if n % 2 == 0 else ""
-    why = L["why"]
-    parts = [f'<section id="s{n}" class="level{band}"><div class="wrap stack">',
-             f'<header class="lvh"><span class="lvn">{n}</span><div><h2>{esc(L["title"])}</h2><p class="tag">{esc(L["tag"])}</p></div></header>',
-             f'<div class="dialog lvopen">{say("dr", "smile", esc(L["open"]))}</div>']
-    if L.get("words"):
-        parts.append(f'<div class="words"><p class="w-k">먼저 말로 쓴 식</p><p class="w-f">{L["words"]}</p></div>')
-    if L.get("fx"):
-        sub = f'<div class="fx sub">{L["fxsub"]}</div>' if L.get("fxsub") else ""
-        parts.append(f'<div class="fxbox"><p class="fx-k">같은 내용을 기호로 쓰면 — 기호는 오른쪽 조수 상자와 <a href="#plain">기호 사전</a>에서 하나씩 풉니다</p><div class="fx">{L["fx"]}</div>{sub}</div>')
-    if L.get("ask"):
-        pcs = "".join(f'<tr><td class="fxp">{a}</td><td>{esc(b)}</td></tr>' for a, b in L["pieces"])
-        right = (f'<div class="ez-math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>{say("haru", "shock", esc(L["ask"]))}'
-                 f'<p class="school">학교 수학으로 보면 — <b>{esc(L["school"])}</b></p><table class="tbl pcs"><tr><th>식 조각</th><th>읽는 법·뜻</th></tr>{pcs}</table>'
-                 f'<p class="try"><b>숫자로 한 번 해 보기</b> {L["tryit"]}</p>{say("haru", "spark", esc(L["comment"]))}</div>')
-    else:
-        right = ""
-    parts.append(f'<div class="easy"><div class="ez-why"><h3>왜 이 방법을 쓰나</h3><p>{why[0]}</p><p>{why[1]}</p><p>{why[2]}</p><p class="ez">쉽게 말하면 — {why[3]}</p></div>{right}</div>')
-    parts.append(f'<div class="pair"><div><h3>일상으로 치면</h3><p>{esc(L["daily"])}</p></div><div><h3>현장에서는</h3><p>{esc(L["field"])}</p></div></div>')
-    if L.get("extra") == "timeline":
-        parts.append(TIMELINE)
-    parts.append(f'<div class="dialog lvtalk">{talk([(w, m, esc(t)) for w, m, t in L["talk"]])}</div>')
-    if L.get("panel"):
-        parts.append(f'<div class="panel" data-exp="{L["panel"]}" aria-label="{n}단계 실험"><h3>실험 패널</h3></div>')
-    for k in L.get("codes", []):
-        parts.append(fc(k))
-    ex = "".join(f"<li>{esc(x)}</li>" for x in L["explain"])
-    parts.append(f'<div class="explain"><h3>풀이</h3><ol>{ex}</ol><p class="lim"><b>이 방법의 한계</b> {esc(L["limit"])}</p></div>')
-    q, opts, ans, exp, whys = L["check"]
-    ob = "".join(f'<button type="button" class="opt"{" data-why=" + chr(34) + esc(w) + chr(34) if w else ""}>{esc(o)}</button>' for o, w in zip(opts, whys))
-    parts.append(f'<div class="quiz" data-ans="{ans}" data-ch="0"><h3>확인 질문 {n}</h3><p>{esc(q)}</p><div class="opts">{ob}</div><p class="qfb" hidden data-exp="{esc(exp)}"></p></div>')
-    parts.append("</div></section>")
-    return "".join(parts)
+    return WL.level(L, fc, {"timeline": TIMELINE}, 1)
 
 TIMELINE = '''<div class="explain"><h3>연표 — 신경망은 어떻게 여기까지 왔나</h3><ol class="timeline">
 <li><b>1943</b> 매컬러·피츠의 뉴런 모형 — 입력을 더해 문턱을 넘으면 켜진다</li>
@@ -272,7 +241,7 @@ def build():
 <p class="yearline"><b>이번 주 연표</b> 1943 뉴런 모형 → 1958 퍼셉트론 → 1969 단층의 한계</p>
 <p class="note">이번 주에 다루는 것: 인공 신경망과 딥러닝의 역사 · 뉴런의 구조 · 활성함수의 종류 · 단층 퍼셉트론 · 물고기 선별 실습 · 퍼셉트론의 일반화 오류</p></div>
 <div class="center">{hb2_svg(1, "shock", "big", "하루봇 2: 하루의 얼굴이 나오는 모니터와 픽셀 두뇌. 감각 영역 첫 자리에 이번 주 부품이 들어갈 차례")}
-<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div></header>'''
+<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div>{chimg("ch_w01", "1주 왜 딥러닝인가 — 연구소 식구 그림")}</header>'''
     quick = '''<section id="quick"><div class="wrap"><div class="quick"><h3>빠른 길 · 전체 길</h3>
 <ol><li><b>빠른 길</b> — <a href="#s1">1단계 머핀 vs 푸들</a> 실험 → <a href="#s3">3단계 뉴런 하나</a>의 '숫자로 한 번' → <a href="#s5">5단계 실험 패널</a>에서 도미·농어 재생 → <a href="#quiz">확인 퀴즈</a></li>
 <li><b>전체 길</b> — 1~6단계를 차례로 읽고, 노트북 <a href="notebooks/w01_perceptron.ipynb">w01_perceptron.ipynb</a>를 Colab에서 실행</li>
@@ -334,7 +303,7 @@ def build():
 <li>Ramachandran, P., Zoph, B., &amp; Le, Q. V. (2017). Searching for Activation Functions. arXiv:1710.05941.</li>
 <li>더 읽기(ahnboat): <a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html">보는 법을 배우는 기계</a> · <a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html">초파리 특별편 1 — 뇌 탐사</a> · <a href="https://adminmrobo.github.io/neuron_reaction/01_activation.html">뉴런 반응 연구실 1부 — 활성화 함수</a> · <a href="https://adminmrobo.github.io/ml_project_lab/floors/f13_supervised_unsupervised_perceptron.html">ml_project_lab 13F 퍼셉트론</a></li>
 </ol></div></section>'''
-    body = (hero + quick + plain + story + castsec + mapsec + "".join(level(L) for L in LEVELS)
+    body = (hero + MD.section(1) + quick + plain + story + castsec + mapsec + "".join(level(L) for L in LEVELS)
             + mission + aichk + like + quiz + summary + outro + refs)
     data = ("W01", {"fish": fish_rows(), "ko": {"Bream": "도미", "Roach": "로치", "Whitefish": "화이트피시", "Parkki": "파르키", "Perch": "농어", "Pike": "강꼬치", "Smelt": "빙어"},
                     "gen": GEN})

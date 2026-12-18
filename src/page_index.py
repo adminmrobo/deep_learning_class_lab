@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """처음 화면 — 프롤로그, 식구, 두뇌 조립 현황, 15주 지도, 잇는 질문, 보는 법."""
-from build import esc, av, say, talk, icon, hb2_svg, page
+from build import esc, av, say, talk, icon, hb2_svg, page, chimg
 import data_common as C
 import items as IT
 
@@ -60,7 +60,8 @@ def build():
 <div class="center" id="brain">{hb2_svg("live", "shock", "big")}
 <p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p>
 <p class="cap">하루의 얼굴이 나오는 모니터와 픽셀 두뇌. 위쪽 <b>감각</b> 영역 7자리(1~7주), 아래쪽 <b>인지</b> 영역 6자리(9~14주). 주마다 퀴즈를 맞히면 부품이 장착되고, 하루의 패닉 게이지가 내려갑니다. 장착 상태는 이 브라우저에 저장됩니다.</p>
-<button type="button" class="btn ghost hb-reset">부품 모두 빼고 처음부터</button></div></div></header>
+<button type="button" class="btn ghost hb-reset">부품 모두 빼고 처음부터</button></div></div>{chimg("cover", "하루봇 2 · 두뇌 편 표지 — 연구소 식구 그림")}</header>
+<section id="motion" class="motionsec"><div class="wrap"><div class="mcardboard"></div></div></section>
 <section id="plain" class="band"><div class="wrap"><h2>처음 오신 분께 — 이 책을 3줄로</h2>
 <ol class="three"><li><b>무엇을</b> 딥러닝의 핵심 모델(퍼셉트론 → 다층 신경망 → CNN → 오토인코더·GAN → RNN·LSTM → 트랜스포머 → GPT)을 15주에 걸쳐 원리·수식·코드로 익힙니다.</li>
 <li><b>왜 이 순서인가</b> 전반부(1~7주)는 <b>감각 — 어떻게 알아보는가</b>, 후반부(9~14주)는 <b>인지 — 알아본 것으로 기억하고, 떠올리고, 말하는가</b>입니다. 앞 주의 한계가 다음 주의 질문이 됩니다.</li>

@@ -2,8 +2,9 @@
 """15주 — 최종 보스: 혼자 하루 근무 (시아판 하루 대 모아판 하루, 9~14주)
 퀴즈 10문항 → 현장 의뢰 세 건(함정 버전도 실제로 돌린 숫자) → 평가단 → 하루 장부 → 초파리 검증 → 박사 판정 → 하루의 대답."""
 import json
-from build import esc, say, talk, hb2_svg, fxcode, page, ROOT
+from build import esc, say, talk, hb2_svg, fxcode, page, ROOT, chimg
 import weeklib as WL
+import motion_data as MD
 import code_w15 as CW
 
 OUTS = json.loads((ROOT / "out" / "w15.json").read_text(encoding="utf-8"))
@@ -124,7 +125,7 @@ HERO = f'''<header class="hero boss" id="hero"><div class="wrap two"><div>
 <p class="lead">열세 부품이 모두 찼습니다. 시아판과 모아판 하루는 진짜 하루 없이 <b>혼자 하루 근무</b>를 합니다. ① 퀴즈 10문항, ② X1·X2·X3의 현장 의뢰 세 건(함정 버전도 <b>실제로 돌린 숫자</b>입니다), ③ 평가단 → 하루 장부 → 초파리 검증 → 박사 판정. 그리고 마지막에 진짜 하루에게 묻습니다. <b>"당신을 본뜬 두뇌를 써도 됩니까?"</b></p>
 <p class="note">시험 범위: 9주 CNN 계보와 전이학습 · 10주 오토인코더와 GAN · 11주 RNN·LSTM·GRU · 12주 PyTorch와 seq2seq·어텐션 · 13주 트랜스포머 · 14주 GPT와 ChatGPT</p></div>
 <div class="center">{hb2_svg("live", "smile", "big", "하루봇 2: 열세 부품이 모두 장착된 모습")}
-<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div></header>'''
+<p class="lvline"><b class="hb-lv">Lv.1</b> · 부품 <b class="hb-cnt">0</b>/13 · 하루 패닉 <span class="panicbar"><i style="width:100%"></i></span><b class="hb-panic">100%</b></p></div></div>{chimg("ch_w15", "15주 최종 보스 — 연구소 식구 그림")}</header>'''
 
 STORY = [("aba", "proud", "삐빅! 열세 부품 완성! 하루봇 2 단독 근무 시험을 실시합니다! 평가단장은 또 저, 주판봇!"),
          ("moa", "spark", "중간고사 땐 과정에서 졌어요. 이번엔 근거부터 쓰고, 기준선부터 그려요!"),
@@ -212,7 +213,7 @@ def body():
         "Kaufman, S., Rosset, S., Perlich, C., &amp; Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM TKDD, 6(4), 1–21.",
         "Box, G. E. P., Jenkins, G. M., Reinsel, G. C., &amp; Ljung, G. M. (2015). Time series analysis: Forecasting and control (5th ed.). Wiley.",
         "Lewis, P., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 33, 9459–9474."]))
-    return HERO + WL.story(dict(story_title="근무 첫날 아침", story=STORY, story_note="최종 보스전에는 부품이 없습니다. 열세 부품이 진짜 하루 없이 제대로 작동하는지 점검합니다.")) + WL.cast() + quiz + tasks + grade_html() + check + outro + refs
+    return HERO + MD.section(15) + WL.story(dict(story_title="근무 첫날 아침", story=STORY, story_note="최종 보스전에는 부품이 없습니다. 열세 부품이 진짜 하루 없이 제대로 작동하는지 점검합니다.")) + WL.cast() + quiz + tasks + grade_html() + check + outro + refs
 
 def build():
     js = (ROOT / "engine_w15.js").read_text(encoding="utf-8")
