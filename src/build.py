@@ -114,6 +114,11 @@ def chimg(name, alt):
     if not (REPO / "assets" / "img" / f"{name}.webp").exists(): return ""
     return f'<div class="wrap"><figure class="chimg"><img src="assets/img/{name}.webp" width="1600" height="900" alt="{esc(alt)}" loading="lazy"></figure></div>'
 
+def scimg(name, alt):
+    """단계·의뢰 그림 assets/img/<name>.webp(3:2)가 있으면 그 자리에 넣는다."""
+    if not (REPO / "assets" / "img" / f"{name}.webp").exists(): return ""
+    return f'<figure class="scimg"><img src="assets/img/{name}.webp" width="1200" height="800" alt="{esc(alt)}" loading="lazy"></figure>'
+
 # ---------- 공통 페이지 껍데기 ----------
 CSS = (ROOT / "style.css").read_text(encoding="utf-8")
 BJS = (ROOT / "brain.js").read_text(encoding="utf-8")

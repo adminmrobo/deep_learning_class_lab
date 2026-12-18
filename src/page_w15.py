@@ -2,7 +2,7 @@
 """15주 — 최종 보스: 혼자 하루 근무 (시아판 하루 대 모아판 하루, 9~14주)
 퀴즈 10문항 → 현장 의뢰 세 건(함정 버전도 실제로 돌린 숫자) → 평가단 → 하루 장부 → 초파리 검증 → 박사 판정 → 하루의 대답."""
 import json
-from build import esc, say, talk, hb2_svg, fxcode, page, ROOT, chimg
+from build import esc, say, talk, hb2_svg, fxcode, page, ROOT, chimg, scimg
 import weeklib as WL
 import motion_data as MD
 import code_w15 as CW
@@ -91,7 +91,7 @@ def task_html(T):
     ob = "".join(f'<button type="button" class="opt"{" data-why=" + chr(34) + esc(w) + chr(34) if w else ""}>{esc(o)}</button>' for o, w in zip(T["opts"], T["whys"]))
     return f'''<section id="task-{X}" class="level"><div class="wrap stack">
 <header class="lvh"><span class="lvn">{X.upper()}</span><div><h2>{esc(T["title"])}</h2><p class="tag">실습 · 한쪽 답안에 함정 — 찾아서 고치기</p></div></header>
-<div class="mission"><h3>의뢰서</h3>{say(T["who"], "think", esc(T["ask"]))}</div>
+{scimg(f"lv_w15_t{X}" , T["title"] + " — 연구소 식구 그림")}<div class="mission"><h3>의뢰서</h3>{say(T["who"], "think", esc(T["ask"]))}</div>
 <h3>{esc(T["names"][0])}의 답안</h3>{fc(a)}<h3>{esc(T["names"][1])}의 답안</h3>{fc(b)}
 <div class="panel" data-exp="{X}" aria-label="의뢰 {X.upper()} 결과 비교"><h3>두 답안을 실제로 돌린 결과</h3></div>
 <div class="quiz" data-ans="{T["ans"]}" data-ch="0"><h3>함정 찾기</h3><p>{esc(T["q"])}</p><div class="opts">{ob}</div><p class="qfb" hidden data-exp="{esc(T["exp"])}"></p></div>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """주차 페이지 공통 조각 (2주부터 씀). 1주(page_w01.py)와 같은 모양을 냅니다."""
 import re
-from build import esc, av, say, talk, icon, hb2_svg, fxcode, chimg
+from build import esc, av, say, talk, icon, hb2_svg, fxcode, chimg, scimg
 import data_common as C
 import items as IT
 import motion_data as MD
@@ -12,6 +12,7 @@ def level(L, fc, extra=None, week=None):
          f'<header class="lvh"><span class="lvn">{n}</span><div><h2>{esc(L["title"])}</h2><p class="tag">{esc(L["tag"])}</p></div></header>',
          f'<div class="dialog lvopen">{say("dr", "smile", esc(L["open"]))}</div>']
     if week:
+        P.append(scimg(f"lv_w{week:02d}_s{n}", f"{week}주 {n}단계 {L['title']} — 연구소 식구 그림"))
         P.append(MD.mini(week, n))
     if L.get("words"):
         P.append(f'<div class="words"><p class="w-k">먼저 말로 쓴 식</p><p class="w-f">{L["words"]}</p></div>')

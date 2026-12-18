@@ -336,3 +336,4 @@ details.more[open]>summary:after{content:"접기 ▴"}
 details.more .more-in{padding:4px 16px 16px;display:flex;flex-direction:column;gap:16px}
 details.more.code{background:#f7f8fb}
 .chimg{margin:18px 0 0}.chimg img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+.scimg{margin:0;max-width:760px}.scimg img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 6px 18px rgba(15,23,42,.10)}
