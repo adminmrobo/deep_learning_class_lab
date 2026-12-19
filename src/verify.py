@@ -2,8 +2,8 @@
 """커밋 전 점검: 금지 표현, 원 자료 흔적, 빌드된 페이지 크기. 사용: python3 verify.py"""
 import pathlib, re, sys
 REPO = pathlib.Path(__file__).parent.parent
-BANNED = ["칸", "사다리", "관통", "수포자", "통포자", "강의록", "붓꽃", "방송통신"]
-files = [f for f in REPO.glob("*.html") if not re.search(r"\.(en|zh|ja|uz|ru|vi)\.html$", f.name)] + list((REPO / "src").glob("*.py")) + list((REPO / "src").glob("*.js")) + [REPO / "README.md", REPO / "CHATGPT_IMAGE_PROMPTS.md", REPO / "assets" / "motion.js"]
+BANNED = ["칸", "사다리", "관통", "수포자", "통포자", "강의록", "붓꽃", "방송통신", r"(?<!\d)(?<!\d )장부(?!터)"]   # 장부 → 기록표 ('50장부터'는 제외)
+files = [f for f in REPO.glob("*.html") if not re.search(r"\.(en|zh|ja|uz|ru|vi)\.html$", f.name)] + list((REPO / "src").glob("*.py")) + list((REPO / "src").glob("*.js")) + [REPO / "README.md", REPO / "CHATGPT_IMAGE_PROMPTS.md", REPO / "IMG_PROMPTS.md", REPO / "assets" / "motion.js"] + list((REPO / "kg" / "pages").glob("*.json"))
 bad = 0
 for f in files:
     if f.name == "verify.py": continue
