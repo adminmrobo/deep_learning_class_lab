@@ -141,7 +141,7 @@ def w04():
 def w05():
     d = P(5); H = d["H"]; base = H["규제 없음"]; vl = base["val_loss"]; best = min(range(len(vl)), key=lambda i: vl[i])
     cols = ["cyan", "teal", "violet", "orange", "pink", "yellow"]
-    J = [[k, c, down(v, 30)] for (k, v), c in zip(d["J"].items(), cols)]
+    J = [[k, c, down(v, 16)] for (k, v), c in zip(d["J"].items(), cols)]
     es = H["조기 종료"]
     return dict(title="5주 — 덜 외우고 더 맞힌다", kicker=kicker(), scenes=[
      dict(t="contour", name="최적화기 여섯 — 같은 골짜기, 다른 길", lv=1, dur=11, a=1, b=12, steps=60,
@@ -149,14 +149,14 @@ def w05():
           cap=[[0, "같은 길쭉한 골짜기에서 여섯 방법이 출발합니다(식으로 계산한 예시 — 학습률은 그림이 잘 보이게 고름)."], [.35, "모멘텀·네스테로프는 관성으로 빨리 가지만 지나쳤다 돌아오고, AdaGrad·RMSProp·Adam은 방향마다 걸음을 따로 맞춥니다."]]),
      dict(t="lines", name="최적화기 여섯 — 노트북의 실제 손실", lv=1, dur=9, log=True, series=J, xl="걸음(300)", yl="손실(로그)",
           cap=[[0, "물고기 회귀에서 저마다 가장 좋은 학습률로 300걸음 돌린 실제 손실입니다."], [.6, "모멘텀이 가장 먼저 목표에 닿고(66걸음), SGD·AdaGrad·RMSProp은 300걸음 안에 닿지 못했습니다."]]),
-     dict(t="lines", name="외우기 시작하는 순간 — 학습 이력", lv=3, dur=10, series=[["학습 손실", "teal", down(base["loss"], 50)], ["검증 손실", "orange", down(vl, 50)]],
-          mark=[round(best * 49 / (len(vl) - 1)), f"{best + 1}에포크: 검증 손실 최저 {vl[best]:.3f}"], xl="에포크(200)", yl="손실",
+     dict(t="lines", name="외우기 시작하는 순간 — 학습 이력", lv=3, dur=10, series=[["학습 손실", "teal", down(base["loss"], 40)], ["검증 손실", "orange", down(vl, 40)]],
+          mark=[round(best * 39 / (len(vl) - 1)), f"{best + 1}에포크: 검증 손실 최저 {vl[best]:.3f}"], xl="에포크(200)", yl="손실",
           cap=[[0, "손글씨 학습용 300장으로 200에포크 학습한 실제 기록입니다."], [.55, f"학습 손실은 계속 내려가지만 검증 손실은 {best + 1}에포크 뒤로 올라갑니다 — <b>과적합</b>. 학습용만 외우기 시작했습니다."]]),
      dict(t="net", name="드롭아웃 — 학습 때마다 뉴런을 무작위로 끈다", lv=5, dur=10, layers=[6, 8, 8, 4], drop=.5, cycles=4, back=False,
           labels=["입력", "은닉 1", "은닉 2", "출력"],
           cap=[[0, "학습 한 번마다 은닉 뉴런 절반을 무작위로 끕니다(× 표시, p = 0.5)."], [.3, "어느 뉴런이 꺼져도 맞히도록 배우니 한 뉴런에 기대지 않습니다. 남은 뉴런 출력은 1/(1−p) = 2배로 키웁니다."], [.75, "판정(추론) 때는 모두 켭니다."]]),
-     dict(t="lines", name="나빠지면 멈춘다 — 조기 종료", lv=6, dur=9, series=[["규제 없음 · 검증 손실", "orange", down(vl, 50)], ["조기 종료 · 검증 손실", "teal", down(es["val_loss"], 10) + [None] * 40]],
-          mark=[9, f"{len(es['val_loss'])}에포크에서 멈춤"], xl="에포크(200)", yl="검증 손실",
+     dict(t="lines", name="나빠지면 멈춘다 — 조기 종료", lv=6, dur=9, series=[["규제 없음 · 검증 손실", "orange", down(vl, 30)], ["조기 종료 · 검증 손실", "teal", down(es["val_loss"], 6) + [None] * 24]],
+          mark=[5, f"{len(es['val_loss'])}에포크에서 멈춤"], xl="에포크(200)", yl="검증 손실",
           cap=[[0, "검증 손실이 15에포크 연속 나아지지 않으면 멈추고, 가장 좋았던 가중치로 되돌립니다(실제 기록)."], [.7, "학습 시간도 줄고, 외우기 전에 멈춥니다."]]),
      dict(t="dist", name="배치 정규화 — 층마다 눈금을 다시 맞춘다", lv=7, dur=9,
           cap=[[0, "층을 지날 때마다 출력의 평균과 퍼짐이 제각각입니다(그림으로 본 원리)."], [.5, "미니배치마다 평균 0, 표준편차 1로 맞춘 뒤 γ·β로 다시 조절합니다. 10층 시그모이드가 0.094 → 0.928로 학습됐습니다."]]),

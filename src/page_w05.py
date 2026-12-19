@@ -341,4 +341,9 @@ def lecture_data(): return WL.lecture_data(W, CW.CELLS, DEMO, WEIGHT)
 def build():
     js = (ROOT / "engine_w05.js").read_text(encoding="utf-8")
     nav = [("#map", "이번 주 지도"), ("#s3", "실습"), ("#mission", "출근 미션"), ("#quiz", "퀴즈")]
-    return page(META, WL.body(W, fc, {"sets": THREE_SETS}), js, ("W05", dict(PANEL)), nav)
+    def sig(v):   # 화면에 쓰는 자릿수(유효숫자 4개)만 남겨 페이지를 가볍게
+        if isinstance(v, float): return float(f"{v:.4g}")
+        if isinstance(v, list): return [sig(x) for x in v]
+        if isinstance(v, dict): return {k: sig(x) for k, x in v.items()}
+        return v
+    return page(META, WL.body(W, fc, {"sets": THREE_SETS}), js, ("W05", sig(dict(PANEL))), nav)
