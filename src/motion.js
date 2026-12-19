@@ -74,7 +74,7 @@ var ACT={step:function(u){return u>=0?1:0},sigmoid:function(u){return 1/(1+Math.
  relu:function(u){return Math.max(0,u)},leaky:function(u){return Math.max(.1*u,u)},
  elu:function(u){return u>=0?u:Math.exp(u)-1},silu:function(u){return u/(1+Math.exp(-u))},
  gelu:function(u){return .5*u*(1+Math.tanh(.7978845608*(u+.044715*u*u*u)))}};
-var ACTN={step:"계단",sigmoid:"시그모이드 σ",tanh:"tanh",relu:"ReLU",leaky:"Leaky ReLU (α=0.1)",elu:"ELU",silu:"SiLU(스위시)",gelu:"GELU"};
+var ACTN;function NAMES1(){ACTN={step:"계단",sigmoid:"시그모이드 σ",tanh:"tanh",relu:"ReLU",leaky:"Leaky ReLU (α=0.1)",elu:"ELU",silu:"SiLU(스위시)",gelu:"GELU"}}NAMES1();
 
 /* ---------- 장면 그리기 ---------- */
 var S={};
@@ -253,7 +253,7 @@ function optPath(name,a,b,eta,start,N,seed,noise){var x=start[0],y=start[1],vx=0
   else if(name==="adam"){t++;mx=.9*mx+.1*gx;my=.9*my+.1*gy;gx2=.999*gx2+.001*gx*gx;gy2=.999*gy2+.001*gy*gy;var mhx=mx/(1-Math.pow(.9,t)),mhy=my/(1-Math.pow(.9,t)),vhx=gx2/(1-Math.pow(.999,t)),vhy=gy2/(1-Math.pow(.999,t));x-=eta*mhx/(Math.sqrt(vhx)+1e-8);y-=eta*mhy/(Math.sqrt(vhy)+1e-8)}
   if(!isFinite(x)||!isFinite(y)||Math.abs(x)>50||Math.abs(y)>50){out.push([cl(x,-50,50),cl(y,-50,50)]);break}out.push([x,y])}
  return out}
-var OPTN={sgd:"SGD",momentum:"모멘텀",nag:"네스테로프",adagrad:"AdaGrad",rmsprop:"RMSProp",adam:"Adam"};
+var OPTN;function NAMES2(){OPTN={sgd:"SGD",momentum:"모멘텀",nag:"네스테로프",adagrad:"AdaGrad",rmsprop:"RMSProp",adam:"Adam"}}NAMES2();
 S.contour=function(sc,p){var s="",a=sc.a||1,b=sc.b||12,x0=30,y0=20,w=420,h=300,xr=sc.xr||[-5,1.5],yr=sc.yr||[-2.2,2.2];
  var X=function(v){return x0+w*(v-xr[0])/(xr[1]-xr[0])},Y=function(v){return y0+h-h*(v-yr[0])/(yr[1]-yr[0])};
  s+=E("clipPath",{id:"ctc"},R(x0,y0,w,h,"#000"));var g="";
@@ -582,7 +582,7 @@ var ICON={
 function boot(){if(!document.getElementById("motion-css")){var st=document.createElement("style");st.id="motion-css";st.textContent=CSS;document.head.appendChild(st)}
  var cfg=window.MOTION,players=[],cards=window.MOTION_CARDS;
  /* 장면 자료: <script type="application/json" id="motion-data">(외국어판에서는 번역됨) + id="motion-raw"(번역하지 않는 자료) */
- try{var md=document.getElementById("motion-data");if(md){var o=JSON.parse(md.textContent);if(o.str)STR=o.str;if(o.cards)cards=o;if(o.scenes){cfg=o;var mr=document.getElementById("motion-raw");if(mr){var rw=JSON.parse(mr.textContent);(rw.scenes||[]).forEach(function(r,i){for(var k in r)if(cfg.scenes[i])cfg.scenes[i][k]=r[k]})}}}}catch(e){if(window.console)console.error(e)}
+ try{var md=document.getElementById("motion-data");if(md){var o=JSON.parse(md.textContent);if(o.str){STR=o.str;NAMES1();NAMES2()}if(o.cards)cards=o;if(o.scenes){cfg=o;var mr=document.getElementById("motion-raw");if(mr){var rw=JSON.parse(mr.textContent);(rw.scenes||[]).forEach(function(r,i){for(var k in r)if(cfg.scenes[i])cfg.scenes[i][k]=r[k]})}}}}catch(e){if(window.console)console.error(e)}
  Array.prototype.forEach.call(document.querySelectorAll(".mstage[data-set]"),function(el){if(!cfg||!cfg.scenes)return;var o=el.getAttribute("data-only");players.push(new Player(el,cfg,o==null?null:+o))});
  Array.prototype.forEach.call(document.querySelectorAll(".mcardboard"),function(el){if(cards)players.push(new Cards(el,cards))});
  window.HBMotion={players:players,scenes:S};

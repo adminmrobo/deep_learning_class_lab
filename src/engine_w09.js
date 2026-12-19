@@ -69,9 +69,9 @@ X.resnet=function(p){var Rr=D.R,k=Object.keys(Rr),c={"일반 20층":"#94a3b8","�
 X.source=function(p){var box=h("div",{style:"display:flex;flex-wrap:wrap;gap:14px"});D.cams.forEach(function(r){box.appendChild(h("div",{style:"text-align:center;font-size:.8rem;color:#475569",html:grid(r[1],8,64,{max:16,label:"옛 카메라"})+" "+grid(r[2],8,64,{max:16,label:"새 카메라"})+"<br>정답 "+r[0]}))});
  p.append(h("p",{class:"note",text:"왼쪽: 옛 카메라 · 오른쪽: 같은 숫자를 새 카메라로 찍은 것(대비가 흐리고 잡음)"}),box,kv([["옛 카메라 시험",fmt(D.acc[0],3)],["새 카메라에 그대로",fmt(D.acc[1],3)]]),
   verdict("옛 카메라 사진 800장으로 배운 모델은 옛 시험 사진에서 "+fmt(D.acc[0],3)+"이지만, 새 카메라 사진에는 "+fmt(D.acc[1],3)+"로 떨어집니다. 새 카메라 사진에 정답을 붙이는 일은 비쌉니다. 몇 장만으로 고칠 수 있을까요?",false))};
-function groups(p,T,ns,label){var rows=[],c={"처음부터":"#94a3b8","눈 고정":"#0f766e","미세 조정":"#2563eb"};ns.forEach(function(n){["처음부터","눈 고정","미세 조정"].forEach(function(m){rows.push([n+"장 "+m,T[m+"|"+n],c[m]])})});p.append(dbars(rows))}
-X.transfer=function(p){var T=D.TL;groups(p,T,[20,50,150]);p.append(verdict("정답 20장이면 처음부터 "+fmt(T["처음부터|20"],3)+", 빌린 눈 "+fmt(T["눈 고정|20"],3)+"·"+fmt(T["미세 조정|20"],3)+"입니다. 정답이 적을수록 빌린 경험의 덕이 크고, 150장이 되면 차이가 줄어듭니다.",true))};
-X.negative=function(p){var T=D.NEG;groups(p,T,[10,30]);p.append(verdict("원래 일(0~4)이 새 일(5~9)과 겹치지 않으면, 빌린 눈은 오히려 방해가 됩니다. 정답 30장에서 처음부터 "+fmt(T["처음부터|30"],3)+", 눈 고정 "+fmt(T["눈 고정|30"],3)+"입니다(부정적 전이). 빌려 올 경험은 넓고 새 일과 닮아야 합니다.",false))};
+function groups(p,T,ns,label){var rows=[],ids=["s","f","t"],nm=["처음부터","눈 고정","미세 조정"],c=["#94a3b8","#0f766e","#2563eb"];ns.forEach(function(n){ids.forEach(function(m,j){rows.push([n+"장 "+nm[j],T[m+"|"+n],c[j]])})});p.append(dbars(rows))}
+X.transfer=function(p){var T=D.TL;groups(p,T,[20,50,150]);p.append(verdict("정답 20장이면 처음부터 "+fmt(T["s|20"],3)+", 빌린 눈 "+fmt(T["f|20"],3)+"·"+fmt(T["t|20"],3)+"입니다. 정답이 적을수록 빌린 경험의 덕이 크고, 150장이 되면 차이가 줄어듭니다.",true))};
+X.negative=function(p){var T=D.NEG;groups(p,T,[10,30]);p.append(verdict("원래 일(0~4)이 새 일(5~9)과 겹치지 않으면, 빌린 눈은 오히려 방해가 됩니다. 정답 30장에서 처음부터 "+fmt(T["s|30"],3)+", 눈 고정 "+fmt(T["f|30"],3)+"입니다(부정적 전이). 빌려 올 경험은 넓고 새 일과 닮아야 합니다.",false))};
 
 document.addEventListener("DOMContentLoaded",function(){
  Array.prototype.forEach.call(document.querySelectorAll(".panel[data-exp]"),function(el){var f=X[el.getAttribute("data-exp")];if(f)f(el)});

@@ -282,7 +282,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -414,7 +414,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -796,7 +796,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ru). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -1212,7 +1212,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -1344,7 +1344,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -1726,7 +1726,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.en). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -1878,7 +1878,7 @@ Ví dụ ghi nguồn: 「Haru bot 2 · Phần bộ não — Giáo trình học s
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -2142,7 +2142,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -2274,7 +2274,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -2656,7 +2656,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -2808,7 +2808,7 @@ Ví dụ ghi nguồn: 「Haru bot 2 · Phần bộ não — Giáo trình học s
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -3072,7 +3072,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -3204,7 +3204,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -3586,7 +3586,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -4002,7 +4002,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -4134,7 +4134,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -4516,7 +4516,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.en). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -4786,7 +4786,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ru). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -4932,7 +4932,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -5064,7 +5064,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -5446,7 +5446,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ru). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 
@@ -5862,7 +5862,7 @@ Attribution example: 「Haru Bot 2 · Brain Edition — 15-Week Deep Learning Ba
 
 - **访问** https://adminmrobo.github.io/deep_learning_class_lab/index.zh.html
 - **前篇** [Haru1 · AI 代理官方属性指南](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **作者** 安相善（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **作者** Ahn Sangsun（(株)M-Robo CEO） · [简介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **许可** 文字与代码 CC BY-NC 4.0（不含角色插画）
 
 ## 语言
@@ -5994,7 +5994,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 - **閲覧** https://adminmrobo.github.io/deep_learning_class_lab/index.ja.html
 - **前編** [ハル1 · AIエージェント公式属性ガイド](https://adminmrobo.github.io/agentic_ai_crash_guide/)
-- **著者** アン・サンソン（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **著者** Ahn Sangsun（(株)M-Robo 代表） · [紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
 - **ライセンス** 文章とコードは CC BY-NC 4.0（キャラクターの絵を除く）
 
 ## 言語
@@ -6376,7 +6376,7 @@ IMG_PROMPTS.md              그림 요청 지시문
 
 Тексты и код — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.vi). Изображения персонажей (Доктор, ассистент Хару, Исследователь-дрозофила, АбаБот, стажёрки Сия и Моа, X1, X2, X3) нельзя использовать повторно без разрешения правообладателя.
 
-Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ахн Сансун ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
+Пример указания источника: «ХАРУ-бот 2 · Часть Мозг — 15-недельное базовое руководство по глубокому обучению», Ahn Sangsun ((ООО) M-Robo), https://adminmrobo.github.io/deep_learning_class_lab/index.ru.html , CC BY-NC 4.0
 
 ---
 

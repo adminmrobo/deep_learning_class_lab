@@ -305,4 +305,8 @@ def lecture_data(): return WL.lecture_data(W, CW.CELLS, DEMO, WEIGHT)
 def build():
     js = (ROOT / "engine_w09.js").read_text(encoding="utf-8")
     nav = [("#map", "이번 주 지도"), ("#s4", "실습"), ("#mission", "출근 미션"), ("#quiz", "퀴즈")]
-    return page(META, WL.body(W, fc, {"imagenet": IMAGENET_BOX}), js, ("W09", dict(PANEL)), nav)
+    d = dict(PANEL)
+    ids = {"처음부터": "s", "눈 고정": "f", "미세 조정": "t"}   # 번역판에서도 열쇠가 그대로 맞도록 영문 기호로
+    for key in ("TL", "NEG"):
+        d[key] = {ids[k.split("|")[0]] + "|" + k.split("|")[1]: v for k, v in d[key].items()}
+    return page(META, WL.body(W, fc, {"imagenet": IMAGENET_BOX}), js, ("W09", d), nav)
