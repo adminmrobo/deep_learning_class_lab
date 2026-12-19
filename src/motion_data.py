@@ -315,7 +315,7 @@ def w12():
      dict(t="flow", name="인코더-디코더 — 다 듣고 한 줄로 요약해 말하기", lv=6, dur=10, gap=10,
           blocks=[["3", "", .25, 1, "cyan"], ["0", "", .25, 1, "cyan"], ["5", "", .25, 1, "cyan"], ["…", "인코더 GRU", .25, 1, "cyan"], ["요약 벡터", "병목", .45, 1, "yellow"], ["삼", "", .25, 1, "orange"], ["십", "", .25, 1, "orange"], ["만…", "디코더 GRU", .25, 1, "orange"]],
           cap=[[0, "인코더가 숫자를 끝까지 읽고 마지막 기억 하나(요약 벡터)를 넘깁니다."], [.55, f"디코더는 그 하나만 보고 한국어로 읽습니다. 숫자가 길면 요약에 다 담지 못해 6자리 정확도가 {pl['6']:.3f}로 떨어졌습니다."]]),
-     dict(t="attn", name="어텐션 — 말할 때마다 어디를 볼지", lv=7, dur=12, toks=src, q=q, W=[[r(v, 2) for v in row] for row in A], map=True, mapt="실제 어텐션 지도 (말한 글자 × 입력 숫자)",
+     dict(t="attn", name="어텐션 — 말할 때마다 어디를 볼지", lv=7, dur=12, toks=src, q=q, _raw=["q"], W=[[r(v, 2) for v in row] for row in A], map=True, mapt="실제 어텐션 지도 (말한 글자 × 입력 숫자)",
           note="305207 → 삼십만오천이백칠",
           cap=[[0, "디코더가 글자 하나를 말할 때마다 입력 숫자 여섯 개에 가중치를 다시 줍니다(노트북 모델의 실제 값)."], [.4, "'삼'을 말할 때 3을, '오'를 말할 때 5를 봅니다. 자리 이름(십·만·천)은 그 자리 숫자 근처를 봅니다."], [.8, f"어텐션을 더하자 6자리 정확도가 {pl['6']:.3f} → {at['6']:.3f}이 되었습니다."]]),
      dict(t="lines", name="자릿수별 정확도 — 어텐션의 효과", lv=7, dur=8, series=[["어텐션 없음", "orange", [pl[str(k)] for k in range(2, 7)]], ["어텐션", "teal", [at[str(k)] for k in range(2, 7)]]], xt=[[0, "2자리"], [1, "3"], [2, "4"], [3, "5"], [4, "6자리"]], xl="숫자 자릿수", yl="정확도", lo=.7, hi=1.02, dec=2,
@@ -348,7 +348,7 @@ def w13():
           blocks=[["입력 + 위치 표시", "", 1, 1, "green"], ["멀티헤드 셀프 어텐션", "", 1, 1, "yellow"], ["더하기 · 층 정규화", "", 1, 1, "orange"], ["앞먹임 신경망", "", 1, 1, "cyan"], ["더하기 · 층 정규화", "", 1, 1, "orange"]],
           skip=[[0, 2, "지름길"], [2, 4, "지름길"]],
           cap=[[0, "주의 → 지름길로 더하고 정규화 → 앞먹임 → 다시 더하고 정규화. 이 층을 여러 번 쌓습니다."], [.5, "9주 ResNet의 지름길과 5주의 정규화가 여기서 다시 쓰입니다."]]),
-     dict(t="attn", name="가린 어텐션 — 디코더는 앞만 본다", lv=6, dur=9, toks=["<시작>", "삼", "십", "만", "오", "천"], W=causal, map=True, mapt="미래 자리는 가림(회색)",
+     dict(t="attn", name="가린 어텐션 — 디코더는 앞만 본다", lv=6, dur=9, toks=["<시작>", "삼", "십", "만", "오", "천"], _raw=["toks"], W=causal, map=True, mapt="미래 자리는 가림(회색)",
           cap=[[0, "말을 만들 때는 아직 말하지 않은 뒷글자를 보면 안 됩니다. 그래서 위쪽 삼각형을 가립니다(그림으로 본 원리)."]]),
      dict(t="lines", name="위치 표시를 빼면", lv=7, dur=8, series=[["위치 표시 있음", "teal", [d["R_tf"][str(k)] for k in range(2, 7)]], ["위치 표시 없음", "red", [r(d["R_np"][str(k)], 3) for k in range(2, 7)]]], xt=[[0, "2자리"], [2, "4"], [4, "6자리"]], xl="숫자 자릿수", yl="정확도", lo=0, hi=1, dec=1,
           cap=[[0, "같은 트랜스포머에서 위치 표시만 뺀 실제 정확도입니다."], [.6, "순서를 모르니 305와 503을 같은 답으로 읽습니다. 위치 표시가 있으면 모든 자릿수에서 1.000."]]),
@@ -417,6 +417,56 @@ _cache = {}
 def get(week):
     if week not in _cache: _cache[week] = WEEKS[week]()
     return _cache[week]
+# ---------------------------------------------------------------- 번역 가능한 JSON 블록 + 엔진 화면 글
+import re as _re
+HANGUL = _re.compile(r"[가-힣]")
+def _js_strings(src):
+    """'…' "…" 문자열 위치(주석 건너뜀) — 언어팩과 같은 규칙의 간단판."""
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            j = src.find("\n", i); i = n if j < 0 else j; continue
+        if c == "/" and i + 1 < n and src[i + 1] == "*":
+            j = src.find("*/", i + 2); i = n if j < 0 else j + 2; continue
+        if c in "'\"":
+            j = i + 1
+            while j < n and src[j] != c and src[j] != "\n":
+                j += 2 if src[j] == "\\" else 1
+            out.append((i, j + 1, src[i + 1:j])); i = j + 1; continue
+        i += 1
+    return out
+def engine():
+    """src/motion.js의 한글 화면 글을 Z(번호)로 바꾼 assets/motion.js와 한글 원문 목록 KO.
+    페이지의 JSON 블록 'str'에 같은 순서로 KO를 넣으면 외국어판에서는 번역된 목록을 읽는다."""
+    src = (ROOT / "motion.js").read_text(encoding="utf-8")
+    ko, out, pos = [], [], 0
+    for a, b, raw in _js_strings(src):
+        if not HANGUL.search(raw): continue
+        val = json.loads('"' + raw.replace('\\"', '"').replace('"', '\\"') + '"') if "\\" in raw else raw
+        if val not in ko: ko.append(val)
+        out.append(src[pos:a]); out.append(f"Z({ko.index(val)})"); pos = b
+    out.append(src[pos:])
+    js = "".join(out).replace('"use strict";', '"use strict";\nvar KO=' + json.dumps(ko, ensure_ascii=False) + ',STR=null;function Z(i){return (STR&&STR[i])||KO[i]}', 1)
+    return js, ko
+RAW_KEYS = {"tokens": ["prompt", "steps"]}
+def _split(M):
+    pub, raw = json.loads(json.dumps(M)), {"scenes": []}
+    for sc in pub.get("scenes", []):
+        r = {}
+        for k in RAW_KEYS.get(sc.get("t"), []) + sc.pop("_raw", []):
+            if k in sc: r[k] = sc.pop(k)
+        raw["scenes"].append(r)
+    return pub, raw
+def _blk(i, obj, skip=False):
+    t = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="{i}"{" data-i18n-skip" if skip else ""}>{t}</script>'
+def blocks(week=None, cards=False):
+    _, ko = engine()
+    if cards:
+        return _blk("motion-data", dict(str=ko, **globals()["cards"]()))
+    pub, raw = _split(get(week)); pub["str"] = ko
+    return _blk("motion-data", pub) + _blk("motion-raw", raw, True)
 def js(week):
     return "window.MOTION=" + json.dumps(get(week), ensure_ascii=False, separators=(",", ":")) + ";"
 def section(week):

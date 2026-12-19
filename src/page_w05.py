@@ -346,4 +346,6 @@ def build():
         if isinstance(v, list): return [sig(x) for x in v]
         if isinstance(v, dict): return {k: sig(x) for k, x in v.items()}
         return v
-    return page(META, WL.body(W, fc, {"sets": THREE_SETS}), js, ("W05", sig(dict(PANEL))), nav)
+    d = sig(dict(PANEL))
+    d["H"] = json.loads(json.dumps(d["H"]), parse_float=lambda x: float(f"{float(x):.3g}"))   # 학습 이력 곡선: 그림에 쓰는 3자리
+    return page(META, WL.body(W, fc, {"sets": THREE_SETS}), js, ("W05", d), nav)

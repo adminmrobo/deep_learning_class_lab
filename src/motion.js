@@ -580,9 +580,11 @@ var ICON={
 
 /* ---------- 시작 ---------- */
 function boot(){if(!document.getElementById("motion-css")){var st=document.createElement("style");st.id="motion-css";st.textContent=CSS;document.head.appendChild(st)}
- var cfg=window.MOTION,players=[];
+ var cfg=window.MOTION,players=[],cards=window.MOTION_CARDS;
+ /* 장면 자료: <script type="application/json" id="motion-data">(외국어판에서는 번역됨) + id="motion-raw"(번역하지 않는 자료) */
+ try{var md=document.getElementById("motion-data");if(md){var o=JSON.parse(md.textContent);if(o.str)STR=o.str;if(o.cards)cards=o;if(o.scenes){cfg=o;var mr=document.getElementById("motion-raw");if(mr){var rw=JSON.parse(mr.textContent);(rw.scenes||[]).forEach(function(r,i){for(var k in r)if(cfg.scenes[i])cfg.scenes[i][k]=r[k]})}}}}catch(e){if(window.console)console.error(e)}
  Array.prototype.forEach.call(document.querySelectorAll(".mstage[data-set]"),function(el){if(!cfg||!cfg.scenes)return;var o=el.getAttribute("data-only");players.push(new Player(el,cfg,o==null?null:+o))});
- Array.prototype.forEach.call(document.querySelectorAll(".mcardboard"),function(el){if(window.MOTION_CARDS)players.push(new Cards(el,window.MOTION_CARDS))});
+ Array.prototype.forEach.call(document.querySelectorAll(".mcardboard"),function(el){if(cards)players.push(new Cards(el,cards))});
  window.HBMotion={players:players,scenes:S};
  /* 주소의 #표시가 접힌 글 안을 가리키면 펼쳐 보여 줌 */
  function openHash(){var id=decodeURIComponent((location.hash||"").slice(1));if(!id)return;var t=document.getElementById(id);if(!t)return;var d=t.closest&&t.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details")}}

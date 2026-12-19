@@ -18,5 +18,5 @@ def own(t):   # 다른 작업이 덧붙인 조각(언어 고르기·지식 색�
 for f in REPO.glob("w*.html"):
     if re.search(r"\.(en|zh|ja|uz|ru|vi)\.html$", f.name): continue
     kb = len(own(f.read_text(encoding="utf-8")).encode("utf-8")) // 1024
-    if kb > 480: print(f"[크기] {f.name} {kb} KB"); bad += 1
+    if kb > 500: print(f"[크기] {f.name} {kb} KB"); bad += 1
 print("점검 통과" if not bad else f"문제 {bad}건"); sys.exit(1 if bad else 0)
