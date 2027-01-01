@@ -109,6 +109,27 @@ for name, m in [("규제 없음", m0), ("L2 λ=0.001", m2)]:
   ("L = 교차 엔트로피 + λ Σ |w|", "keras.regularizers.L1(1e-4)", "L1: 절댓값 합 — 많은 가중치를 0으로"),
   ("∂(λw²)/∂w = 2λw", "np.abs(w).mean()", "고칠 때마다 가중치를 0 쪽으로 조금씩 당김(가중치 감쇠)")]),
 
+("adamw", "Adam + L2와 AdamW — 벌점을 섞을 때와 따로 적용할 때", '''# 공평하게: 벌점의 세기 λ는 검증용으로 미리 골랐습니다(시작값 5개 평균. Adam + L2는 0.0002~0.06 중 0.002, AdamW는 0.1~30 중 1).
+# 여기서는 새 시작값 10개로 시험용 997장에 확인합니다. 시간이 몇 분 걸립니다.
+def penal(kind, lam, seed):
+    reg = keras.regularizers.L2(lam / 2) if kind == "Adam + L2" else None     # λ/2 · w² → 기울기에 λw가 섞임
+    m = mlp(reg=reg, seed=seed)
+    if kind == "AdamW":
+        opt = keras.optimizers.AdamW(0.001, weight_decay=lam)                 # w ← w − ηλw 를 따로 적용
+        opt.exclude_from_weight_decay(var_names=["bias"])
+        opt.exclude_from_weight_decay(var_list=[m.layers[-1].kernel])         # 위의 L2와 같은 두 층에만 벌점
+        m.compile(optimizer=opt, loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    m.fit(X[tr], t[tr], epochs=200, batch_size=32, verbose=0)
+    p = m.predict(X[te], verbose=0)
+    return -np.log(p[np.arange(len(te)), t[te]] + 1e-12).mean(), (p.argmax(1) == t[te]).mean(), np.abs(m.layers[0].get_weights()[0]).mean()
+
+for kind, lam in [("규제 없음", 0), ("Adam + L2", 0.002), ("AdamW", 1.0)]:
+    R = np.array([penal(kind, lam, s) for s in range(10, 20)])                # 손실은 벌점을 뺀 교차 엔트로피만
+    a, d = R.mean(0), R.std(0, ddof=1)
+    print(f"{kind:10s} λ={lam:<5} | 시험 손실 {a[0]:.3f} ± {d[0]:.3f} | 시험 정확도 {a[1]:.3f} ± {d[1]:.3f} | 첫 층 평균 |w| {a[2]:.4f}")''',
+ [("w ← w − ηλw (따로)", "weight_decay=lam", "AdamW: 벌점을 나누기 밖에서 적용"),
+  ("g + λw (섞음)", "keras.regularizers.L2(lam / 2)", "Adam + L2: 벌점이 √v̂로 함께 나뉨")]),
+
 ("dropout", "드롭아웃 — 학습 때마다 뉴런 일부를 끈다", '''for p in [0.2, 0.5]:
     H[f"드롭아웃 {p}"] = fit(mlp(drop=p))
     h = H[f"드롭아웃 {p}"]

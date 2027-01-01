@@ -88,7 +88,7 @@ function curves(p,keys,metric,o){var H=D.H||{};p.append(lines(keys.map(function(
  tbl(["설정","학습 정확도","검증 정확도","검증 손실(마지막)","검증 손실(최저)"],keys.map(function(k){var x=H[k],n=x.loss.length-1;return [k,fmt(x.accuracy[n],3),fmt(x.val_accuracy[n],3),fmt(x.val_loss[n],3),fmt(Math.min.apply(null,x.val_loss),3)]})))}
 /* 4 L2·L1 */
 X.l2=function(p){curves(p,["규제 없음","L2 λ=0.0001","L2 λ=0.001","L2 λ=0.01","L1 λ=1e-4"],"val_loss",{log:true,yl:"검증 손실 (로그 눈금)",xt:[1,50,100,150,200],label:"규제별 검증 손실"});
- p.append(verdict("L2 λ = 0.0001·0.001은 검증 손실이 0.253 → 0.218·0.230으로 덜 올라갔습니다. λ = 0.01은 벌점이 너무 커서 오히려 나빠졌습니다(0.388). 검증 정확도 차이는 1%포인트 안쪽입니다.",true))};
+ p.append(verdict("L2 λ = 0.0001·0.001은 검증 손실이 0.253 → 0.218·0.230으로 덜 올라갔습니다. λ = 0.01의 0.388에는 벌점 0.168이 들어 있습니다(빼면 0.220). 검증 정확도 차이는 1%포인트 안쪽입니다.",true))};
 /* 5 드롭아웃 */
 X.dropout=function(p){var rate=slider("끄는 비율 p",0,0.9,0.1,0.5,function(v){return fmt(v,1)},draw),mask=h("div",{});p.append(h("div",{class:"ctls"},[rate.el]),mask,h("div",{class:"btns"},[btn("다시 뽑기(다음 미니배치)",draw)]));rate.init();
  function draw(){var q=rate.get(),W=560,Hh=120,s="",on=0;for(var i=0;i<16;i++){var keep=Math.random()>=q;if(keep)on++;var x=30+i*32;s+=E("circle",{cx:x,cy:40,r:12,fill:keep?"#0f766e":"#e2e8f0",stroke:"#334155"})+E("text",{x:x,y:76,"text-anchor":"middle","font-size":11,fill:"#334155"},keep?fmt(1/(1-q),1):"0")}
