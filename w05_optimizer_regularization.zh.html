@@ -460,8 +460,8 @@ Adam    | 最佳 η = 2     | 300步后 J = 0.1168 (底 0.1168) | 接近底部�
 <p>本周第 1 步讲的是<b>走路的方法</b>，第 4 步讲的是<b>惩罚大权重</b>。把两者一起使用，会发生意想不到的事。L2 正则化是在损失上加惩罚，于是梯度里会带上 λw（这里把上式 2λw 中的 2 并入了 λ，PyTorch 的 weight_decay 就是这种方式）。但 Adam 会把梯度除以 √v̂。<b>惩罚也被一起除掉了。</b></p>
 <p>用数字来看。η = 0.001，λ = 0.01，两个权重都是 w = 1。假设权重 A 经常收到大梯度，√v̂ ≈ 10；权重 B 的梯度很小，√v̂ ≈ 0.1。</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>方式</th><th>A 因惩罚减小的量</th><th>B 因惩罚减小的量</th></tr></thead><tbody>
-<tr><td>Adam + L2（惩罚混入梯度）</td><td>0.000001</td><td>0.0001</td></tr>
-<tr><td><b>AdamW</b>（惩罚单独应用）</td><td><b>0.00001</b></td><td><b>0.00001</b></td></tr>
+<tr><td>Adam + L2（惩罚混入梯度）</td><td>0.000001 (×1)</td><td>0.0001 (×100)</td></tr>
+<tr><td><b>AdamW</b>（惩罚单独应用）</td><td><b>0.00001</b> (×10)</td><td><b>0.00001</b> (×10)</td></tr>
 </tbody></table></div>
 <p>如果直接把 L2 放进 Adam，<b>B 被削减的量是 A 的 100 倍。</b>两个权重的大小完全相同，A 却仅仅因为梯度大就几乎不受惩罚。AdamW 把惩罚移到除法之外，单独应用一次 <code>w ← w − ηλw</code>。这样所有权重都按<b>相同的比例</b>减小。它由 Loshchilov 和 Hutter 提出（ICLR 2019），如今广泛用于训练大语言模型。</p>
 <p><b>在代码中</b>，<code>torch.optim.Adam(params, weight_decay=0.01)</code> 是上面的混合方式，<code>torch.optim.AdamW(params, weight_decay=0.01)</code> 是单独应用的方式。不只是名字不同，结果也会不同。</p>

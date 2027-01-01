@@ -460,8 +460,8 @@ Tekshiruv yoʻqotishi eng past boʻlgan epoxa: 23 (yoʻqotish 0.186, aniqlik 0.9
 <p>Bu hafta 1-bosqich <b>qadam tashlash usuli</b>, 4-bosqich <b>katta vaznlarga jarima</b> haqida edi. Ikkalasini birga qoʻllasak, kutilmagan holat yuz beradi. L2 regulyarizatsiyasi yoʻqotishga jarima qoʻshadi, shunda gradient bilan birga λw ham keladi (yuqoridagi 2λw dagi 2 ni λ ichiga kiritib yozdik; PyTorch'dagi weight_decay shunday ishlaydi). Lekin Adam gradientni √v̂ ga boʻladi. <b>Jarima ham birga boʻlinib ketadi.</b></p>
 <p>Sonlarda koʻraylik. η = 0.001, λ = 0.01, ikkala vazn ham w = 1. A vazniga katta gradientlar tez-tez kelib, √v̂ ≈ 10, B vaznining gradienti kichik boʻlib, √v̂ ≈ 0.1 deylik.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>Usul</th><th>Jarima A ni qancha kamaytiradi</th><th>Jarima B ni qancha kamaytiradi</th></tr></thead><tbody>
-<tr><td>Adam + L2 (jarima gradientga aralashtiriladi)</td><td>0.000001</td><td>0.0001</td></tr>
-<tr><td><b>AdamW</b> (jarima alohida qoʻllanadi)</td><td><b>0.00001</b></td><td><b>0.00001</b></td></tr>
+<tr><td>Adam + L2 (jarima gradientga aralashtiriladi)</td><td>0.000001 (×1)</td><td>0.0001 (×100)</td></tr>
+<tr><td><b>AdamW</b> (jarima alohida qoʻllanadi)</td><td><b>0.00001</b> (×10)</td><td><b>0.00001</b> (×10)</td></tr>
 </tbody></table></div>
 <p>Adamga L2 ni shunchaki qoʻshsak, <b>B vazni A dan 100 barobar koʻproq kamayadi.</b> Ikkala vaznning kattaligi bir xil, ammo gradientlari katta boʻlgani uchungina A deyarli jarima olmaydi. AdamW jarimani boʻlish amalidan tashqariga chiqarib, <code>w ← w − ηλw</code> ni alohida bir marta qoʻllaydi. Shuning uchun barcha vaznlar <b>bir xil nisbatda</b> kichrayadi. Uni Loshchilov va Hutter taklif qilgan (ICLR 2019), hozir u katta til modellarini oʻqitishda keng qoʻllanadi.</p>
 <p><b>Kodda</b> <code>torch.optim.Adam(params, weight_decay=0.01)</code> yuqoridagi aralashtirilgan usul, <code>torch.optim.AdamW(params, weight_decay=0.01)</code> esa alohida qoʻllaydigan usul. Faqat nomi emas, natijasi ham boshqacha.</p>

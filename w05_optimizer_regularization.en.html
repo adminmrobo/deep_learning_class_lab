@@ -460,8 +460,8 @@ epoch 200: train loss 0.0001 · accuracy 1.000 | val loss 0.253 · accuracy 0.94
 <p>This week, step 1 was about <b>how to walk</b> and step 4 about <b>penalizing large weights</b>. Use the two together and something unexpected happens. L2 regularization adds a penalty to the loss, so λw rides along with the gradient (we folded the 2 of the 2λw above into λ; PyTorch's weight_decay works this way). But Adam divides the gradient by √v̂. <b>The penalty gets divided along with it.</b></p>
 <p>Let's see it in numbers. η = 0.001, λ = 0.01, and both weights are w = 1. Say weight A often receives large gradients, so √v̂ ≈ 10, and weight B receives small ones, so √v̂ ≈ 0.1.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>Method</th><th>How much the penalty shrinks A</th><th>How much the penalty shrinks B</th></tr></thead><tbody>
-<tr><td>Adam + L2 (penalty mixed into the gradient)</td><td>0.000001</td><td>0.0001</td></tr>
-<tr><td><b>AdamW</b> (penalty applied separately)</td><td><b>0.00001</b></td><td><b>0.00001</b></td></tr>
+<tr><td>Adam + L2 (penalty mixed into the gradient)</td><td>0.000001 (×1)</td><td>0.0001 (×100)</td></tr>
+<tr><td><b>AdamW</b> (penalty applied separately)</td><td><b>0.00001</b> (×10)</td><td><b>0.00001</b> (×10)</td></tr>
 </tbody></table></div>
 <p>If you simply put L2 into Adam, <b>B is cut 100 times more than A.</b> The two weights are exactly the same size, yet A receives almost no penalty just because its gradients are large. AdamW takes the penalty out of the division and applies <code>w ← w − ηλw</code> once, separately. So every weight shrinks <b>by the same ratio</b>. Loshchilov and Hutter proposed it (ICLR 2019), and it is now widely used to train large language models.</p>
 <p><b>In code</b> <code>torch.optim.Adam(params, weight_decay=0.01)</code> is the mixed version above, and <code>torch.optim.AdamW(params, weight_decay=0.01)</code> applies it separately. It is not just the name that differs; the results do too.</p>

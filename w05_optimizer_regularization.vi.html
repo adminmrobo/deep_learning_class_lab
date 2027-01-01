@@ -460,8 +460,8 @@ epoch 200: mất mát học 0.0001 · độ chính xác 1.000 | mất mát kiể
 <p>Tuần này, bước 1 nói về <b>cách bước đi</b>, bước 4 nói về <b>phạt trọng số lớn</b>. Dùng cả hai cùng lúc thì xảy ra điều bất ngờ. Điều chuẩn L2 cộng hình phạt vào hàm mất mát, nên gradient mang theo cả λw (số 2 trong 2λw ở công thức trên đã được gộp vào λ; weight_decay của PyTorch làm theo cách này). Nhưng Adam chia gradient cho √v̂. <b>Hình phạt cũng bị chia theo.</b></p>
 <p>Hãy xem bằng số. η = 0.001, λ = 0.01, cả hai trọng số đều là w = 1. Giả sử trọng số A thường nhận gradient lớn nên √v̂ ≈ 10, còn trọng số B có gradient nhỏ nên √v̂ ≈ 0.1.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>Cách làm</th><th>Hình phạt làm A giảm bao nhiêu</th><th>Hình phạt làm B giảm bao nhiêu</th></tr></thead><tbody>
-<tr><td>Adam + L2 (trộn hình phạt vào gradient)</td><td>0.000001</td><td>0.0001</td></tr>
-<tr><td><b>AdamW</b> (áp dụng hình phạt riêng)</td><td><b>0.00001</b></td><td><b>0.00001</b></td></tr>
+<tr><td>Adam + L2 (trộn hình phạt vào gradient)</td><td>0.000001 (×1)</td><td>0.0001 (×100)</td></tr>
+<tr><td><b>AdamW</b> (áp dụng hình phạt riêng)</td><td><b>0.00001</b> (×10)</td><td><b>0.00001</b> (×10)</td></tr>
 </tbody></table></div>
 <p>Nếu cứ đưa L2 vào Adam, <b>B bị giảm nhiều gấp 100 lần A.</b> Hai trọng số lớn bằng nhau, nhưng chỉ vì gradient lớn mà A hầu như không bị phạt. AdamW đưa hình phạt ra ngoài phép chia và áp dụng riêng <code>w ← w − ηλw</code> một lần. Nhờ vậy mọi trọng số đều giảm <b>theo cùng một tỉ lệ</b>. Loshchilov và Hutter đề xuất cách này (ICLR 2019), và nay nó được dùng rộng rãi để huấn luyện các mô hình ngôn ngữ lớn.</p>
 <p><b>Trong mã</b>, <code>torch.optim.Adam(params, weight_decay=0.01)</code> là cách trộn ở trên, còn <code>torch.optim.AdamW(params, weight_decay=0.01)</code> là cách áp dụng riêng. Không chỉ khác tên mà kết quả cũng khác.</p>
